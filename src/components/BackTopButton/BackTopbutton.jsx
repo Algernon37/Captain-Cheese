@@ -28,7 +28,7 @@ const BackToTopButton = () => {
       className={`${style.backToTop} ${isVisible ? style.backToTop__visible : style.backToTop__hidden}`}
       onClick={scrollToTop}
     >
-      <img className="rotate-180" src="/icons/array.png" alt="arrow to top" />
+      <div className={style.arrow} role="img" aria-label="arrow to top" />
     </button>
   );
 }

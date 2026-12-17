@@ -3,6 +3,7 @@ import SliderComponent from "./components/SliderComponent/SliderComponent";
 import WelcomeBlock from './components/WelcomeBlock/WelcomBlock';
 import PortfolioBlock from './components/PortfolioBlock/PortfolioBlock';
 import ReviewBlock from './components/ReviewBlock/ReviewBlock';
+import GiftBoxes from './components/GiftBoxes/GiftBoxes';
 import Guarantees from './components/Guarantees/Guarantees';
 import FAQSection from './components/FAQSection/FAQSection';
 import BackToTopButton from './components/BackTopButton/BackTopbutton'
@@ -17,6 +18,7 @@ function App() {
       <WelcomeBlock />
       <PortfolioBlock />
       {/* <ReviewBlock /> */}
+      <GiftBoxes />
       <Guarantees />
       <BackToTopButton />
       <FAQSection />

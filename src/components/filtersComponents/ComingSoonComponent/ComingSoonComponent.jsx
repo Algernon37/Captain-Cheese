@@ -11,7 +11,6 @@ const ComingSoonComponent = () => {
           relative 
           rounded-full
           overflow-hidden 
-          [box-shadow:0_0_18px_rgba(72,36,255,0.35)] 
           [will-change:transform] 
           [backface-visibility:hidden] 
           [contain:paint] 
@@ -31,7 +30,7 @@ const ComingSoonComponent = () => {
       <h2
         className="
           animatedGradient 
-          font-[Prata] 
+          font-[Manrope] 
           font-semibold 
           tracking-wide 
           text-center 

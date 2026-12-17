@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import style from './style/portfolioblock.module.sass';
 import AllGallery from '../filtersComponents/AllGallery';
 import FirstFilter from '../filtersComponents/FirstFilter';
-import SecondFilter from '../filtersComponents/SecondFilter';
 import ThirdFilter from '../filtersComponents/ThirdFilter';
 
 const PortfolioBlock = () => {
@@ -17,8 +16,6 @@ const PortfolioBlock = () => {
         return <AllGallery />;
       case 'cheese':
         return <FirstFilter />;
-      case 'candy':
-        return <SecondFilter />;
       case 'jam':
         return <ThirdFilter />;
       default:
@@ -39,17 +36,10 @@ const PortfolioBlock = () => {
           <p className={style.gradiantPartTwo}></p>
           <p className={style.titleBorder}>{t('portfolio.title').slice(6)}</p>
         </div> */}
-
-        <img className={style.arrayIcon} src="/icons/array.png" alt="array" draggable="false" />
       </div>
 
       <div className={style.blockSubTitle}>
         <h3 className={style.subTitle}>{t('portfolio.subtitle')}</h3>
-        <div
-          className="w-10 h-10 bg-center bg-contain bg-no-repeat"
-          style={{ backgroundImage: 'var(--cow-icon)' }}
-          aria-label="cow icon"
-        />
       </div>
 
       <div className={style.subCategory}>
@@ -64,12 +54,6 @@ const PortfolioBlock = () => {
           onClick={() => setSelectedCategory('cheese')}
         >
           {t('portfolio.tags.cheese')}
-        </p>
-        <p
-          className={`${style.tag} ${selectedCategory === 'candy' ? style.selected : ''}`}
-          onClick={() => setSelectedCategory('candy')}
-        >
-          {t('portfolio.tags.candy')}
         </p>
         <p
           className={`${style.tag} ${selectedCategory === 'jam' ? style.selected : ''}`}

@@ -27,11 +27,9 @@
     "title": "Assortment",
     "subtitle": "All cheeses are made from farm cow's milk",
     "comingSoon": "Coming soon!",
-    "candyTitle": "Designer candies for gourmets – made from cheese and chocolate.",
     "tags": {
       "all": "All Products",
       "cheese": "Cheeses",
-      "candy": "Collection of cheese candies",
       "jam": "Jam"
     }
   },
@@ -87,8 +85,12 @@
   "contact": {
     "title": "Contact Me",
     "text": "Have questions, suggestions, or want to order cheese?<br/>Write to me — I’m always happy to chat and meet new people!<br/>My Telegram and other contacts are waiting below."
+  },
+  "footer": {
+    "text": "With love and a passion for flavor — your CapCheese 🧀"
+  },
+  "giftBoxes": {
+    "title": "Gift boxes",
+    "text": "Captain Cheese offers gift boxes that you can personalize with your favorite cheeses. They are perfect for sharing with friends, decorating a dessert table, or surprising someone with a unique combination of flavors inspired by Georgian fruits and exotic aromas."
   }
 }
-
-
-  

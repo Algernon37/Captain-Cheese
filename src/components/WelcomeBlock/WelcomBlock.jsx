@@ -17,7 +17,7 @@ const WelcomeBlock = () => {
           </h1>
         </div>
         <div className={style.mainImageBox}>
-          <img src="/images/main.png" className={style.secondImageLayer } draggable="false" alt="main photo" />
+          <img src="/images/main.webp" className={style.secondImageLayer } draggable="false" alt="main photo" />
         </div>
       </div>
     )

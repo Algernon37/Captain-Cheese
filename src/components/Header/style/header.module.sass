@@ -1,7 +1,10 @@
 .menu
   height: 100px
   width: 100%
-  align-content: center
+  // links in one row with an even gap
+  display: flex
+  align-items: center
+  gap: 24px
 
 .headerBlock
   display: flex
@@ -11,14 +14,22 @@
 
   & a
     font-size: 18px
-    font-weight: 500
+    font-weight: 300
+    text-transform: uppercase
+    letter-spacing: .06em
     margin-right: 2%
     transition: color .3s ease, filter .3s ease
     cursor: pointer
 
     &:hover
-      color: #4824ff
-      filter: drop-shadow(0 0 50px #4824ff)
+      color: var(--accent)
+
+// Menu links: a bit smaller and never wrapping, so the Russian menu fits on one line
+.headerBlock .menu a
+  font-size: 16px
+  letter-spacing: .06em
+  margin-right: 0
+  white-space: nowrap
 
 .headerBlock.fixed
   position: fixed
@@ -27,49 +38,44 @@
   right: 0
   z-index: 1000
   padding: 0 50px
-  background-color: rgba(255,255,255,.9)
+  background-color: var(--header-bg)
   box-shadow: 0 4px 10px rgba(0,0,0,.1)
   backdrop-filter: saturate(140%) blur(8px)
 
-html[data-theme='dark'] .headerBlock.fixed
-  background-color: rgba(4,0,26,.85)
-
 /* Иконки */
 .icon
+  // No circle: the SVG is a stencil filled with the accent colour (brown in light, creme in dark).
+  // The box is the clickable area; the icon fills 70% of it.
   width: 50px
-  border-radius: 50%
-  background: black
+  height: 50px
+  flex-shrink: 0
+  background-color: var(--accent)
+  -webkit-mask-position: center
+  mask-position: center
+  -webkit-mask-size: 70%
+  mask-size: 70%
+  -webkit-mask-repeat: no-repeat
+  mask-repeat: no-repeat
   cursor: pointer
-  transition: 0.3s ease-in-out
-  display: flex
-  justify-content: center
-  align-items: center
-  filter: invert(0)
-
-  &.telegram
-    padding: 8px 9px 8px 8px
-    content: url(/icons/telegramLogo.png)
-
-  &.instagram
-    padding: 6px
-    content: url(/icons/instagramLogo.png)
+  transition: opacity .3s ease-in-out
 
   &:hover
-    background: #4824ff
-    filter: drop-shadow(0 0 35px #4824ff)
+    opacity: .7
 
-html[data-theme='dark'] .icon
-  filter: invert(1)
+  &.telegram
+    -webkit-mask-image: url(/icons/social/telegram.svg)
+    mask-image: url(/icons/social/telegram.svg)
 
-html[data-theme='dark'] .icon:hover
-  filter: invert(0) drop-shadow(0 0 35px #4824ff)
+  &.instagram
+    -webkit-mask-image: url(/icons/social/instagram.svg)
+    mask-image: url(/icons/social/instagram.svg)
 
 /* Переключатели */
 .switch
   width: 100px
   height: 55px
   border-radius: 55px
-  background-color: #eeebff
+  background-color: var(--surface)
   overflow: hidden
   cursor: pointer
 
@@ -120,7 +126,7 @@ html[data-theme='dark'] .icon:hover
   top: 10vh
   width: 80vw
   max-width: 400px
-  background-color: rgba(255,255,255,.95)
+  background-color: var(--menu-bg)
   border-radius: 20px
   padding: 30px
   display: flex
@@ -152,14 +158,10 @@ html[data-theme='dark'] .icon:hover
   transition: .3s ease-in-out
   z-index: 1100
 
-  &:hover, &:active
-    filter: drop-shadow(0 0 35px #4824ff)
-
-  &.light
-    background-image: url('/icons/menuDark.png')
-
-  &.dark
-    background-image: url('/icons/menu.png')
+  // Icon shape as a mask, so it is drawn in the --accent colour
+  background-color: var(--accent)
+  -webkit-mask: url('/icons/menu.svg') center / contain no-repeat
+  mask: url('/icons/menu.svg') center / contain no-repeat
 
 /* Кнопки внутри бургер-меню (для узких экранов) */
 .menuActions
@@ -188,6 +190,12 @@ html[data-theme='dark'] .icon:hover
   to
     opacity: 1
 
+// Wide screens: at the top of the page the header is page-width and cramped,
+// so hide the Telegram/Instagram icons; they come back once the header is fixed (full width) after scrolling
+@media (min-width: 1483px)
+  .headerBlock:not(.fixed) .headerButtons .icon
+    display: none
+
 /* ========= АДАПТИВ ДО 1460 ========= */
 @media (max-width: 1482px)
   .headerBlock
@@ -202,14 +210,9 @@ html[data-theme='dark'] .icon:hover
   .burgerIcon
     display: block
 
-  html[data-theme='dark'] .burgerMenu
-    background-color: rgba(4,0,26,.95)
-
   html[data-theme='dark'] .burgerMenu a
-    color: #fff
+    color: var(--main-text-color)
 
-  html[data-theme='dark'] .burgerMenu a:hover
-    filter: invert(0) drop-shadow(0 0 35px #4824ff)
 
 
 @media (min-width: 320px) and (max-width: 425px)

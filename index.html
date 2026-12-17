@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Captain Cheese</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="google-site-verification" content="qRbe2EiNCDj2PaxEgjzxMZlUtThN6BIEZODKU9GshsQ" />
     <style>
       :root {
-        --cc-bg: #0a0913;
-        --cc-card: #0f0e19;
-        --cc-text: #fff;
+        --cc-bg: #3a271e;
+        --cc-card: #2a1c15;
+        --cc-text: #f1e6c7;
       }
 
       #preloader {
@@ -21,7 +23,7 @@
         z-index: 9999;
         display: grid;
         place-items: center;
-        background: radial-gradient(1100px 500px at 50% -10%, rgba(72,36,255,.15), transparent 60%), var(--cc-bg);
+        background: radial-gradient(1100px 500px at 50% -10%, rgba(250,212,172,.12), transparent 60%), var(--cc-bg);
         transition: opacity 0.45s ease;
       }
 
@@ -35,7 +37,7 @@
         padding: 40px 30px;
         border-radius: 24px;
         background: var(--cc-card);
-        box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 60px rgba(72,36,255,.25) inset;
+        box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 60px rgba(250,212,172,.15) inset;
         text-align: center;
       }
 
@@ -45,8 +47,8 @@
         display: block;
         margin: 0 auto;
         border-radius: 50%;
-        animation: spin 3s linear infinite;
-        filter: drop-shadow(0 0 18px rgba(72,36,255,.4));
+        animation: spin 5s linear infinite;
+        filter: drop-shadow(0 0 18px rgba(250,212,172,.35));
       }
 
       @keyframes spin {
@@ -63,7 +65,7 @@
       .cc-sub {
         margin-top: 6px;
         font: 500 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, "Onest", sans-serif;
-        color: rgba(255,255,255,.7);
+        color: rgba(241,230,199,.7);
       }
     </style>
   </head>
@@ -76,6 +78,14 @@
         <div class="cc-sub">Загрузка...</div>
       </div>
     </div>
+    <script>
+      // The loading screen shows before the site's translations load,
+      // so pick its text from the saved language here (same 'lang' key the site uses)
+      if (localStorage.getItem('lang') === 'en') {
+        document.querySelector('#preloader .cc-sub').textContent = 'Loading...';
+        document.documentElement.lang = 'en';
+      }
+    </script>
     <div id="root"></div>
     <script>
       window.hidePreloader = () => {

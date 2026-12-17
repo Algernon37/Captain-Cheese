@@ -7,6 +7,7 @@ const IMAGES = [
   "/images/hero/slide2.webp",
   "/images/hero/slide3.webp",
   "/images/hero/slide4.webp",
+  "/images/hero/slide5.webp",
 ];
 
 const INTERVAL_MS = 6500;
@@ -110,18 +111,19 @@ export default function SliderComponent() {
 
       <div className={style.content}>
         <div className={style.heroBlock}>
-          <div className="flex items-center justify-center max-[425px]:flex-col max-[425px]:items-center">
-            <h1 className={style.title}>Captain&nbsp;Cheese</h1>
+          <h1 className={style.title}>
             <img
-              src="/favicon-96x96.png"
-              alt="Captain Cheese logo"
+              src="/images/captain-cheese-logo.svg"
+              alt="Captain Cheese"
+              width={983}
+              height={225}
               className={style.logo}
               draggable="false"
               loading="eager"
               fetchPriority="high"
               decoding="async"
             />
-          </div>
+          </h1>
           <p className={style.subtitle}>{t("hero.subtitle")}</p>
         </div>
         <p className={style.subtitle}>{t("hero.subtitle2")}</p>

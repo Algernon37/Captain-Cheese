@@ -15,7 +15,7 @@ const Contact = () => {
           <Trans
             i18nKey="contact.text"
             components={{
-              blue: <span className="text-[#4824ff]" />,
+              blue: <span className="text-[var(--accent)] font-semibold" />,
               br: <br />
             }}
           />

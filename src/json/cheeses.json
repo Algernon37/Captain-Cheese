@@ -55,10 +55,10 @@
   },
   {
     "name": "1-7",
-    "title": "Almond",
-    "title_en": "Almond",
-    "description": "Молодой сыр в нежной бархатной корочке, сверху щедро присыпан обжаренным миндалем и так же щедро, без экономии, полит прекрасным медом.",
-    "description_en": "A young cheese wrapped in a delicate, velvety rind, generously topped with roasted almonds and lavishly drizzled with golden honey. A perfect harmony of creamy, nutty, and sweet — simple yet indulgent.",
+    "title": "Umami",
+    "title_en": "Umami",
+    "description": "Сыр с прослойкой умами-пасты с имбирём и корочкой с кунжутом.",
+    "description_en": "Cheese with a layer of Umami paste containing ginger, and a sesame-seed crust.",
     "price": "",
     "image": "1-7.webp"
   },
@@ -82,11 +82,101 @@
   },
   {
     "name": "1-10",
-    "title": "Cheese Balls",
-    "title_en": "Cheese Balls",
-    "description": "Шарики мягкого творожного сыра в обсыпке из орегано, паприки, куркумы и кунжута, с лёгкой ноткой чеснока — для яркости вкуса. Залиты растительным маслом, в котором специи раскрывают свой аромат, а сыр остаётся нежным и свежим.",
-    "description_en": "Soft cottage cheese balls coated in oregano, paprika, turmeric, and sesame, with a light touch of garlic for a bright flavor. They’re preserved in vegetable oil, where the spices unfold their aroma, keeping the cheese tender and fresh.",
+    "title": "Amber",
+    "title_en": "Amber",
+    "description": "Сыр с мытой корочкой и лёгким солодово-пивным ароматом",
+    "description_en": "A washed-rind cheese with a subtle malty, beer-like aroma.",
     "price": "",
     "image": "1-10.webp"
+  },
+  {
+    "name": "3-1",
+    "title": "Sweet Home",
+    "title_en": "Sweet Home",
+    "description": "Тёмная вишня, летнее яблоко, абрикос, ваниль, кардамон",
+    "description_en": "Dark cherry, summer apple, apricot, vanilla, cardamom",
+    "price": "",
+    "image": "3-1.webp"
+  },
+  {
+    "name": "3-2",
+    "title": "Velvet Sunset",
+    "title_en": "Velvet Sunset",
+    "description": "Персик, летнее яблоко, бобы тонка",
+    "description_en": "Peach, summer apple, tonka beans",
+    "price": "",
+    "image": "3-2.webp"
+  },
+  {
+    "name": "3-3",
+    "title": "Mom's Love",
+    "title_en": "Mom's Love",
+    "description": "Яблоко, ваниль, корица, изюм",
+    "description_en": "Apple, vanilla, cinnamon, raisins",
+    "price": "",
+    "image": "3-3.webp"
+  },
+  {
+    "name": "3-4",
+    "title": "Something Else",
+    "title_en": "Something Else",
+    "description": "Груша, летнее яблоко, перец эспелет, лайм",
+    "description_en": "Pear, summer apple, espelette pepper, lime",
+    "price": "",
+    "image": "3-4.webp"
+  },
+  {
+    "name": "3-5",
+    "title": "Fresh Garden",
+    "title_en": "Fresh Garden",
+    "description": "Абрикос, эстрагон, душистый перец, кориандр",
+    "description_en": "Apricot, tarragon, allspice, coriander",
+    "price": "",
+    "image": "3-5.webp"
+  },
+  {
+    "name": "3-6",
+    "title": "One More, Please",
+    "title_en": "One More, Please",
+    "description": "Луковый конфи",
+    "description_en": "Onion confit",
+    "price": "",
+    "image": "3-6.webp"
+  },
+  {
+    "name": "3-7",
+    "title": "Hello Summer",
+    "title_en": "Hello Summer",
+    "description": "Белая черешня, барбарис, апельсин, марсала",
+    "description_en": "White cherry, barberry, orange, marsala",
+    "price": "",
+    "image": "3-7.webp"
+  },
+  {
+    "name": "3-8",
+    "title": "Just For Me",
+    "title_en": "Just For Me",
+    "description": "Черная смородина, зеленый базилик, мускатное вино",
+    "description_en": "Blackcurrant, green basil, muscat wine",
+    "price": "",
+    "image": "3-8.webp"
+  },
+  {
+    "name": "3-9",
+    "title": "New York Story",
+    "title_en": "New York Story",
+    "description": "Слива, ваниль, корица",
+    "description_en": "Plum, vanilla, cinnamon",
+    "price": "",
+    "image": "3-9.webp"
+  },
+  {
+    "name": "3-10",
+    "title": "Wine & Fire",
+    "title_en": "Wine & Fire",
+    "description": "Инжир, нектарин, апельсин, имбирь, чёрный перец",
+    "description_en": "Fig, nectarine, orange, ginger, black pepper",
+    "price": "",
+    "image": "3-10.webp"
   }
 ]

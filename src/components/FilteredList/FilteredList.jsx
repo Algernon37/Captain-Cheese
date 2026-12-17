@@ -1,9 +1,17 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import style from './style/filteredlist.module.sass';
 import ModalCheeseWindow from '../ModalCheeseWindow/ModalCheeseWindow';
 import cheeseData from '../../json/cheeses.json';
 
+
+// Photos per row — must match the grid columns in filteredlist.module.sass
+const getImagesPerRow = () => {
+  if (typeof window === 'undefined') return 4;
+  if (window.matchMedia('(max-width: 600px)').matches) return 2;
+  if (window.matchMedia('(max-width: 1024px)').matches) return 3;
+  return 4;
+};
 
 const images = import.meta.glob('../../assets/all/*', { eager: true, as: 'url' });
 
@@ -26,14 +34,20 @@ const FilteredList = ({ prefix }) => {
 
   const [visibleRows, setVisibleRows] = useState(1);
   const [selectedCheese, setSelectedCheese] = useState(null);
-  const imagePerRow = 4;
+  const [imagePerRow, setImagePerRow] = useState(getImagesPerRow);
+
+  useEffect(() => {
+    const onResize = () => setImagePerRow(getImagesPerRow());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const closeModal = () => setSelectedCheese(null);
   const showMoreImages = () => setVisibleRows((prev) => prev + 2);
 
   const visibleImages = useMemo(
     () => filteredCheeses.slice(0, visibleRows * imagePerRow),
-    [filteredCheeses, visibleRows]
+    [filteredCheeses, visibleRows, imagePerRow]
   );
 
   return (

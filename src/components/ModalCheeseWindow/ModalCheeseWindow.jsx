@@ -6,17 +6,16 @@ const ModalCheeseWindow = ({ closeModal, selectedCheese }) => {
 
   return (
     <div className={style.modalWindowImage} onClick={closeModal}>
-      <div
-        className="flex flex-col items-center justify-center w-full"
-        onClick={(e) => e.stopPropagation()}
-      >
+      {/* Wrapper lets clicks through, so clicking beside the photo/card closes the popup */}
+      <div className="flex flex-col items-center justify-center w-full">
         <img
           src={selectedCheese.image}
           alt={selectedCheese.title}
           className={style.modalImage}
           draggable="false"
+          onClick={(e) => e.stopPropagation()}
         />
-        <div className={style.cheseInfo}>
+        <div className={style.cheseInfo} onClick={(e) => e.stopPropagation()}>
           <button
             onClick={closeModal}
             className={style.modelCloseButton}
@@ -25,7 +24,7 @@ const ModalCheeseWindow = ({ closeModal, selectedCheese }) => {
 
           <div className="flex flex-col w-full text-wrap">
             <h2
-              className={`${style.cheseInfo__price} text-[#4824ff] text-2xl sm:text-3xl md:text-4xl mb-6`}
+              className={`${style.cheseInfo__price} text-2xl sm:text-3xl md:text-4xl mb-6`}
             >
               {selectedCheese.title}
             </h2>

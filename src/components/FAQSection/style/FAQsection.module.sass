@@ -15,7 +15,8 @@
   gap: 24px
 
 .faqTitle
-  font-size: 52px
+  font-size: 42px
+  text-transform: uppercase
   text-align: left
   margin-bottom: 1rem
 
@@ -24,7 +25,7 @@
 
 .answer
   margin-top: 0.5rem
-  color: #4B5563
+  color: var(--muted-text-color)
   font-size: 18px
 
 .faqList
@@ -33,13 +34,14 @@
   padding: 0
 
 .crossIcon
-  content: url("icons/cross.png")
+  // plus.svg is used as a stencil, filled with the text colour (so it follows light/dark mode and hover)
+  display: block
+  width: 50px
+  height: 50px
+  background-color: currentColor
+  -webkit-mask: url(/icons/plus.svg) center / contain no-repeat
+  mask: url(/icons/plus.svg) center / contain no-repeat
 
-html[data-theme='dark'] .crossIcon
-  filter: invert(1)
-
-html[data-theme='dark'] .answer
-  color: white
 
 /* ====== Блок с изображением справа ====== */
 .faqImageBox
@@ -55,8 +57,9 @@ html[data-theme='dark'] .answer
     max-width: 520px
     border-radius: 20px
     overflow: hidden
-    box-shadow: 0 0 22px rgba(72,36,255,.18)
     will-change: transform
+    // Hover zoom — keep in sync with the Contact photo (contact.module.sass)
+    transition: transform 0.5s ease
     transform: translateZ(0)
     backface-visibility: hidden
     isolation: isolate
@@ -65,7 +68,7 @@ html[data-theme='dark'] .answer
     img
       display: block
       width: 100%
-      height: auto
+      height: 100%             // fills the height set in FAQSection.jsx (auto on tablet/phone)
       border-radius: inherit
       object-fit: cover
       transform: translateZ(0)
@@ -73,8 +76,7 @@ html[data-theme='dark'] .answer
 
 @media (hover: hover)
   .faqImageBox .imgWrap:hover
-    transform: translateZ(0) scale(1.03)
-    box-shadow: 0 0 28px rgba(72,36,255,.28)
+    transform: translateZ(0) scale(1.02)
 
 /* ====== Планшеты ====== */
 @media (max-width: 1024px)
@@ -90,7 +92,7 @@ html[data-theme='dark'] .answer
 
   .faqTitle
     text-align: center
-    font-size: 42px
+    font-size: 34px
 
   .faqImageBox
     width: 80%
@@ -99,7 +101,6 @@ html[data-theme='dark'] .answer
     .imgWrap
       max-width: 520px
       border-radius: 18px
-      box-shadow: 0 0 18px rgba(72,36,255,.22)
 
   .subtitle
     font-size: 20px
@@ -115,7 +116,7 @@ html[data-theme='dark'] .answer
     padding: 100px 4vw 0 4vw
 
   .faqTitle
-    font-size: 32px
+    font-size: 26px
     margin-bottom: 1rem
 
   .faqContent
@@ -134,7 +135,6 @@ html[data-theme='dark'] .answer
     .imgWrap
       max-width: 100%
       border-radius: 16px
-      box-shadow: 0 0 15px rgba(72,36,255,.2)
 
 /* ====== 767–1023 px уточнение размера картинки ====== */
 @media (min-width: 767px) and (max-width: 1023px)

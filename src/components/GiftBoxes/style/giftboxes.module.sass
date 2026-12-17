@@ -1,0 +1,71 @@
+// Sizes follow the Ethics section (guarantees.module.sass) so the two look like one family
+.giftBlock
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 80px
+  padding-top: 200px
+
+.textBox
+  flex: 1
+  max-width: 900px
+
+.giftTitle
+  font-size: 42px
+  text-transform: uppercase
+  padding-bottom: 20px
+
+.giftText
+  font-size: 22px
+  line-height: 1.6
+  color: var(--main-text-color)
+
+// Logo colour: var(--accent) = dark brown in light mode, creme in dark mode
+.logo
+  flex-shrink: 0
+  width: 340px
+  aspect-ratio: 1
+  background-color: var(--accent)
+  -webkit-mask: url(/images/cc-logo-transparent.svg) center / contain no-repeat
+  mask: url(/images/cc-logo-transparent.svg) center / contain no-repeat
+
+/* ====== Планшеты ====== */
+@media (min-width: 768px) and (max-width: 1024px)
+  .giftBlock
+    padding-top: 160px
+    gap: 50px
+
+  .giftTitle
+    font-size: 34px
+    padding-bottom: 15px
+
+  .giftText
+    font-size: 20px
+
+  .logo
+    width: 240px
+
+/* ====== Мобильные: logo under the text ====== */
+@media (max-width: 768px)
+  .giftBlock
+    flex-direction: column
+    align-items: center
+    gap: 40px
+    padding-top: 120px
+
+  .giftTitle
+    font-size: 26px
+    padding-bottom: 15px
+
+  .giftText
+    font-size: 18px
+
+  .logo
+    width: 220px
+
+@media (max-width: 425px)
+  .giftText
+    font-size: 16px
+
+  .logo
+    width: 180px

@@ -4,6 +4,18 @@ import style from "./style/carousel.module.sass";
 import ModalCheeseWindow from "../ModalCheeseWindow/ModalCheeseWindow";
 import cheeseData from "../../json/cheeses.json";
 
+// Carousel order: cheese, jam, cheese, jam...
+// Cheeses are "1-" photos, jams are "3-" photos. If one list is longer, extra items go at the end.
+const cheeses = cheeseData.filter((c) => (c.image || "").startsWith("1-"));
+const jams = cheeseData.filter((c) => (c.image || "").startsWith("3-"));
+const others = cheeseData.filter((c) => !cheeses.includes(c) && !jams.includes(c));
+const carouselItems = [];
+for (let i = 0; i < Math.max(cheeses.length, jams.length); i++) {
+  if (cheeses[i]) carouselItems.push(cheeses[i]);
+  if (jams[i]) carouselItems.push(jams[i]);
+}
+carouselItems.push(...others);
+
 const images = import.meta.glob(
   "../../assets/all/*.{png,jpg,jpeg,JPG,PNG,webp,avif}",
   { eager: true, query: "?url", import: "default" }
@@ -105,7 +117,7 @@ const Carousel = ({ direction }) => {
 
     const preload = async () => {
       try {
-        const firstUrls = cheeseData.slice(0, 4).map((c) => resolveImageSrc(c.image));
+        const firstUrls = carouselItems.slice(0, 4).map((c) => resolveImageSrc(c.image));
         await Promise.all(
           firstUrls.map((src) => {
             if (!src) return Promise.resolve();
@@ -144,9 +156,9 @@ const Carousel = ({ direction }) => {
 
   const renderImages = useMemo(
     () =>
-      [...cheeseData, ...cheeseData].map((cheese, i) => {
+      [...carouselItems, ...carouselItems].map((cheese, i) => {
         const src = resolveImageSrc(cheese.image);
-        const isFirstRow = i < cheeseData.length;
+        const isFirstRow = i < carouselItems.length;
         return (
           <img
             key={`${cheese.name}-${i}`}

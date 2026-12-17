@@ -27,6 +27,9 @@ const Guarantees = () => {
           </li>
         ))}
       </ol>
+
+      {/* Round Captain Cheese stamp, bottom-right of the section */}
+      <div className={style.stamp} role="img" aria-label="Captain Cheese" />
     </section>
   );
 };

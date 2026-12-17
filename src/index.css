@@ -2,43 +2,43 @@
 
 @font-face {
     font-family: 'Onest';
-    src: url('./fonts/Onest-Bold.ttf') format('truetype');
+    src: url('/fonts/Onest-Bold.ttf') format('truetype');
     font-weight: 700; /* Bold */
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Onest';
-    src: url('./fonts/Onest-Light.ttf') format('truetype');
+    src: url('/fonts/Onest-Light.ttf') format('truetype');
     font-weight: 300; /* Light */
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Onest';
-    src: url('./fonts/Onest-Medium.ttf') format('truetype');
+    src: url('/fonts/Onest-Medium.ttf') format('truetype');
     font-weight: 500; /* Medium  */
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Onest';
-    src: url('./fonts/Onest-Regular.ttf') format('truetype');
+    src: url('/fonts/Onest-Regular.ttf') format('truetype');
     font-weight: 400; /* Regular */
     font-style: normal;
 }
   
 @font-face {
     font-family: 'Onest';
-    src: url('./fonts/Onest-SemiBold.ttf') format('truetype');
+    src: url('/fonts/Onest-SemiBold.ttf') format('truetype');
     font-weight: 600; /* SemiBold */
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Prata';
-    src: url('./fonts/Prata.ttf') format('truetype');
-    font-weight: 400; /* Regular */
+    font-family: 'Manrope';
+    src: url('/fonts/Manrope.ttf') format('truetype');
+    font-weight: 200 800; /* variable font: all weights in one file */
     font-style: normal;
 }
 
@@ -47,7 +47,7 @@
 }
 
 *::-webkit-scrollbar-thumb {
-    background-color: #4824ff;
+    background-color: var(--accent);
 }
 
 *::-webkit-scrollbar-track {
@@ -71,19 +71,39 @@ body{
     color: var(--main-text-color);
 }
 
+/* =========================================================
+   SITE COLOURS
+   ========================================================= */
 html[data-theme='light'] {
-    --main-background: #E5E5E5;
-    --main-text-color: black;
-    --switch-background: #eeebff;
-    --main-element-color: #eeebff;
-    --cow-icon: url("/icons/cow.png");
-}
-  
-html[data-theme='dark'] {
-    --main-background: #04001a;
-    --main-text-color: white;
-    --switch-background:#120940;
-    -main-element-color: #4824ff;
-    --cow-icon: url("/icons/cowWhite.png");
+    --main-background: #e8dfd4;        /* page background */
+    --main-text-color: #3a271e;        /* main text (dark brown, same as icons) */
+    --muted-text-color: #3a271ecc;     /* secondary text (FAQ answers) */
+
+    --accent: #3a271e;                 /* buttons, highlights, active tab */
+    --on-accent: #f1e6c7;              /* text/icons on top of --accent */
+
+    --surface: #d5ccbf;                /* toggles, tags, popups, cards */
+    --on-surface: #3a271e;             /* text on --surface */
+    --divider: rgba(58, 39, 30, .25);  /* thin lines (footer, FAQ) */
+
+    --header-bg: rgba(232, 223, 212, .92);  /* header once you scroll (same as background) */
+    --menu-bg: rgba(241, 230, 199, .97);    /* mobile menu panel */
+
 }
 
+html[data-theme='dark'] {
+    --main-background: #3a271e;
+    --main-text-color: #f5e6cf;        /* main text (creme, same as icons) */
+    --muted-text-color: #f1e6c7;
+
+    --accent: #f5e6cf;
+    --on-accent: #3a271e;
+
+    --surface: #2a1c15;                /* a deeper shade of #3a271e */
+    --on-surface: #f1e6c7;
+    --divider: rgba(241, 230, 199, .25);
+
+    --header-bg: rgba(58, 39, 30, .92);
+    --menu-bg: rgba(42, 28, 21, .97);
+
+}
