@@ -1,0 +1,95 @@
+// Same size and shape as the dark mode switch next to it
+.languageMenu
+  position: relative
+  z-index: 1001
+  flex-shrink: 0
+
+.current
+  display: flex
+  align-items: center
+  gap: 12px
+  width: 100px
+  height: 55px
+  padding: 0 2px
+  border-radius: 55px
+  background-color: var(--surface)
+  cursor: pointer
+
+  &:focus-visible
+    outline: 2px solid var(--accent)
+    outline-offset: 2px
+
+.code
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-shrink: 0
+  width: 51px
+  height: 51px
+  border-radius: 50%
+  background-color: white
+  color: black
+  font-size: 20px
+  font-weight: 700
+
+.arrow
+  width: 16px
+  height: 16px
+  background-color: var(--on-surface)
+  -webkit-mask: url('/icons/arrow-up.svg') center / contain no-repeat
+  mask: url('/icons/arrow-up.svg') center / contain no-repeat
+  transform: rotate(180deg)
+  transition: transform .2s ease
+
+.arrowOpen
+  transform: none
+
+.list
+  position: absolute
+  top: calc(100% + 8px)
+  right: 0
+  min-width: 150px
+  padding: 6px
+  border: 1px solid var(--divider)
+  border-radius: 16px
+  background-color: var(--surface)
+  box-shadow: 0 8px 30px rgba(0,0,0,.3)
+
+.listUp
+  top: auto
+  bottom: calc(100% + 8px)
+
+.option
+  width: 100%
+  padding: 10px 14px
+  border-radius: 11px
+  color: var(--on-surface)
+  font-size: 17px
+  text-align: left
+  cursor: pointer
+
+  &:focus-visible
+    outline: 2px solid var(--accent)
+
+  @media (hover: hover)
+    &:hover
+      opacity: .75
+
+.selected
+  background-color: var(--accent)
+  color: var(--on-accent)
+
+@media (min-width: 601px) and (max-width: 700px)
+  .current
+    gap: 9px
+    width: 78px
+    height: 44px
+
+  .code
+    width: 38px
+    height: 38px
+    font-size: 16px
+
+  .arrow
+    width: 13px
+    height: 13px

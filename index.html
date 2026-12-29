@@ -79,12 +79,17 @@
       </div>
     </div>
     <script>
-      // The loading screen shows before the site's translations load,
-      // so pick its text from the saved language here (same 'lang' key the site uses)
-      if (localStorage.getItem('lang') === 'en') {
-        document.querySelector('#preloader .cc-sub').textContent = 'Loading...';
-        document.documentElement.lang = 'en';
-      }
+      // Picks the first language: the one the visitor chose before, or else the
+      // device's language. Anything that isn't Georgian or English gets Russian.
+      // The site itself reads it from <html lang>.
+      (() => {
+        const loading = { ka: 'იტვირთება...', ru: 'Загрузка...', en: 'Loading...' };
+        const saved = localStorage.getItem('lang');
+        const device = (navigator.language || '').split('-')[0].toLowerCase();
+        const lang = loading[saved] ? saved : loading[device] ? device : 'ru';
+        document.documentElement.lang = lang;
+        document.querySelector('#preloader .cc-sub').textContent = loading[lang];
+      })();
     </script>
     <div id="root"></div>
     <script>

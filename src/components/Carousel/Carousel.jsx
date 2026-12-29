@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import style from "./style/carousel.module.sass";
 import ModalCheeseWindow from "../ModalCheeseWindow/ModalCheeseWindow";
 import onEnterOrSpace from "../../utils/onEnterOrSpace";
+import localized from "../../utils/localized";
 import cheeseData from "../../json/cheeses.json";
 
 // Carousel order: cheese, jam, cheese, jam...
@@ -76,11 +77,8 @@ const Carousel = ({ direction, duplicate = false }) => {
       setSelectedCheese({
         ...cheese,
         image: src,
-        title: lang === "en" ? cheese.title_en || cheese.title : cheese.title,
-        description:
-          lang === "en"
-            ? cheese.description_en || cheese.description
-            : cheese.description,
+        title: localized(cheese, "title", lang),
+        description: localized(cheese, "description", lang),
       });
     },
     [lang, resolveImageSrc]
@@ -166,13 +164,14 @@ const Carousel = ({ direction, duplicate = false }) => {
         const accessProps =
           isFirstRow && !duplicate
             ? {
-                alt: lang === "en" ? cheese.title_en || cheese.title : cheese.title,
+                alt: localized(cheese, "title", lang),
                 role: "button",
                 tabIndex: 0,
                 onKeyDown: onEnterOrSpace(openProduct),
                 // hold the row still while a product is selected with the keyboard
                 onFocus: (e) => {
-                  if (e.currentTarget.matches(":focus-visible")) setIsInteracting(true);
+                  const el = e.currentTarget;
+                  if (el.matches(":focus-visible") && !("quietFocus" in el.dataset)) setIsInteracting(true);
                 },
                 onBlur: () => {
                   xRef.current = carouselRef.current?.scrollLeft ?? xRef.current;
@@ -181,16 +180,23 @@ const Carousel = ({ direction, duplicate = false }) => {
               }
             : { alt: "", "aria-hidden": true };
         return (
-          <img
-            key={`${cheese.name}-${i}`}
-            src={src}
-            {...accessProps}
-            className={style.carouselImage}
-            onClick={openProduct}
-            draggable="false"
-            decoding="async"
-            loading={isFirstRow ? "eager" : "lazy"} 
-          />
+          <div className={style.card} key={`${cheese.name}-${i}`}>
+            <img
+              src={src}
+              {...accessProps}
+              className={style.carouselImage}
+              onClick={openProduct}
+              draggable="false"
+              decoding="async"
+              loading={isFirstRow ? "eager" : "lazy"}
+            />
+            {/* Cheeses only: the jars already show their name on the label */}
+            {cheeses.includes(cheese) && (
+              <span className={style.cardTitle} aria-hidden="true">
+                {localized(cheese, "title", lang)}
+              </span>
+            )}
+          </div>
         );
       }),
     [lang, duplicate, handleImageClick, resolveImageSrc]

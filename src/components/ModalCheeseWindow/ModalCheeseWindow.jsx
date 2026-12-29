@@ -11,6 +11,8 @@ const ModalCheeseWindow = ({ closeModal, selectedCheese }) => {
   // The page behind doesn't scroll meanwhile.
   useEffect(() => {
     const openedFrom = document.activeElement;
+    const openedByKeyboard =
+      openedFrom.matches(':focus-visible') && !('quietFocus' in openedFrom.dataset);
     const page = document.documentElement;
     dialogRef.current.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden'; // on body, so full-width blocks keep their width
@@ -19,7 +21,12 @@ const ModalCheeseWindow = ({ closeModal, selectedCheese }) => {
     return () => {
       document.body.style.overflow = '';
       page.style.scrollbarGutter = '';
-      openedFrom?.focus?.({ preventScroll: true });
+      // Opened with a mouse or finger: no outline on the product (see index.css)
+      if (!openedByKeyboard) {
+        openedFrom.dataset.quietFocus = '';
+        openedFrom.addEventListener('blur', () => delete openedFrom.dataset.quietFocus, { once: true });
+      }
+      openedFrom.focus({ preventScroll: true });
     };
   }, []);
 

@@ -42,6 +42,16 @@
     font-style: normal;
 }
 
+/* Georgian letters: Onest and Manrope have none, so the browser takes them from here.
+   Downloaded only when Georgian text is on the page */
+@font-face {
+    font-family: 'Noto Sans Georgian';
+    src: url('/fonts/NotoSansGeorgian.ttf') format('truetype');
+    font-weight: 100 900; /* variable font: all weights in one file */
+    font-style: normal;
+    unicode-range: U+10A0-10FF, U+1C90-1CBF, U+20BE;
+}
+
 *::-webkit-scrollbar{
     width: 4px;
 }
@@ -64,11 +74,16 @@ html {
 body{
     overflow-x: clip;
     margin: 0 5% 0 5%;
-    font-family: "Onest", sans-serif;
+    font-family: "Onest", "Noto Sans Georgian", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: var(--main-background);
     color: var(--main-text-color);
+}
+
+/* Product opened with a mouse or finger: no outline after its popup closes */
+[data-quiet-focus]:focus-visible {
+    outline: none;
 }
 
 /* =========================================================

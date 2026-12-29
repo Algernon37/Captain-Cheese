@@ -1,10 +1,11 @@
 import style from './style/button.module.sass';
 import { useTranslation } from "react-i18next";
 
-const Button = () => {
+// `inMenu`: the copy inside the burger menu, as tall as the switch and language button there
+const Button = ({ inMenu = false }) => {
   const { t } = useTranslation();
   return (
-    <div className={style.orderButton}>
+    <div className={`${style.orderButton} ${inMenu ? style.inMenu : ''}`}>
       <span className={style.label}>{t("orderBtn.label")}</span>
       <a
         href="https://wa.me/995599226770"

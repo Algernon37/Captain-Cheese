@@ -1,5 +1,5 @@
 .welcomeTitle
-  font-size: 25px
+  font-size: 20px
 
 .mainImageBox
   // Fixed to the original photo's width (853px) so the layout doesn't depend on the image file's resolution
@@ -21,16 +21,36 @@
   & .firstBlock
     align-content: center
     width: 55%
-    
 
-@media (min-width: 1190px) and (max-width: 1310px)
+// Desktop: text and photo side by side. The photo keeps its size, the text gets the spare room
+@media (min-width: 1025px)
+  .welcomeBlock .firstBlock
+    width: 55%
+    flex-shrink: 0
+    // room for the fixed header above and the Assortment line below
+    padding: calc(max(8vh, 64px) + 12px) 0 28px
+
+  .firstBlock .welcomeTitle
+    margin: 0
+
+    & + .welcomeTitle
+      margin-top: 28px
+
+  .mainImageBox
+    flex: 1
+    min-width: 0
+
+  .secondImageLayer
+    width: 98%
+
+@media (min-width: 1190px) and (max-width: 1400px)
   .welcomeTitle
-    font-size: 20px
+    font-size: 18px
 
 /* Tablet: 768–1024 px */
 @media (min-width: 1024px) and (max-width: 1190px)
   .welcomeTitle
-    font-size: 20px
+    font-size: 18px
 
   .welcomeBlock
     height: auto
@@ -42,7 +62,7 @@
 @media (min-width: 768px) and (max-width: 1024px)
 
   .welcomeTitle
-    font-size: 20px
+    font-size: 18px
 
   .welcomeBlock
     height: auto
@@ -52,7 +72,7 @@
     align-items: center
     flex-direction: column
 
-  .firstBlock
+  .welcomeBlock .firstBlock
     padding: 0px
     width: 80%
     display: flex
@@ -66,7 +86,7 @@
 
 @media (min-width: 425px) and (max-width: 767px)
   .welcomeTitle
-    font-size: 18px
+    font-size: 16px
 
   .welcomeBlock
     height: auto
@@ -87,7 +107,7 @@
 
 @media (min-width: 320px ) and (max-width: 425px)
   .welcomeTitle
-    font-size: 16px
+    font-size: 15px
 
   .secondImageLayer
     width: 100%

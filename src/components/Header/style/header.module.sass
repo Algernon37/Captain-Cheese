@@ -43,18 +43,23 @@
   backdrop-filter: saturate(140%) blur(8px)
 
 /* Переключатели */
+// Change the sizes here; the circle's distance to the edges follows from them
 .switch
-  width: 100px
-  height: 55px
+  --width: 100px
+  --height: 55px
+  --circle: 51px
+  --edge: calc((var(--height) - var(--circle)) / 2)
+  width: var(--width)
+  height: var(--height)
+  padding: var(--edge)
   border-radius: 55px
   background-color: var(--surface)
   overflow: hidden
   cursor: pointer
 
 .theme
-  margin: 2px
-  width: 51px
-  height: 51px
+  width: var(--circle)
+  height: var(--circle)
   border-radius: 55px
   background-color: white
   transform: translateX(0)
@@ -68,23 +73,8 @@
     padding: 10px
     background-color: black
     content: url(/icons/moonLogo.png)
-
-.language
-  margin: 2px
-  width: 51px
-  height: 51px
-  border-radius: 55px
-  background-color: white
-  transform: translateX(0)
-  transition: .5s ease-in-out
-
-  &.languagEn
-    padding: 1px
-    content: url(/icons/en.png)
-
-  &.languagRu
-    padding: 1px
-    content: url(/icons/ru.png)
+    // all the way to the right, same gap as on the left
+    transform: translateX(calc(var(--width) - var(--circle) - 2 * var(--edge)))
 
 .headerButtons
   display: flex
@@ -146,6 +136,11 @@
   align-items: center
   justify-content: center
   gap: 10px
+
+// The dark menu panel has the same brown as the switch and the language button,
+// so here they get a lighter one
+html[data-theme='dark'] .menuActionsRow
+  --surface: #4d372b
 
 /* Анимации */
 @keyframes slideIn
@@ -220,14 +215,9 @@
     row-gap: 6px
 
   .switch
-    width: 78px
-    height: 44px
-    border-radius: 44px
-
-  .theme, .language
-    width: 38px
-    height: 38px
-    border-radius: 38px
+    --width: 78px
+    --height: 44px
+    --circle: 38px
 
 /* ====== 320–560 px ====== */
 @media (min-width: 320px) and (max-width: 560px)
@@ -255,7 +245,7 @@
     transform: scale(.82)
     transform-origin: right center
 
-  .theme, .language
+  .theme
     border-radius: 55px
 
   .burgerMenu
@@ -276,7 +266,8 @@
     padding: 0 12px
 
 @media (max-width: 600px)
-  .headerButtons .switch
+  // the switch and the language menu are in the burger menu here
+  .headerButtons > :not(:first-child)
     display: none
 
   .menuActions
@@ -290,8 +281,11 @@
     margin-top: 8px
 
   .menuActions .switch
+    --width: 90px
+    --height: 55px
+    --circle: 51px
     transform: none
 
 @media (max-width: 560px)
   .switch
-    width: 90px
+    --width: 90px

@@ -46,8 +46,8 @@ const FAQSection = () => {
           {questions.map((q, index) => (
             <FAQItem
               key={index}
-              question={lang === 'en' ? q.question_en : q.question_ru}
-              answer={lang === 'en' ? q.answer_en : q.answer_ru}
+              question={q[`question_${lang}`]}
+              answer={q[`answer_${lang}`]}
               isOpen={openIndex === index}
               onClick={() => toggle(index)}
             />

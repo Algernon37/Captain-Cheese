@@ -3,12 +3,16 @@ import { useTranslation } from 'react-i18next';
 import style from './style/filteredlist.module.sass';
 import ModalCheeseWindow from '../ModalCheeseWindow/ModalCheeseWindow';
 import onEnterOrSpace from '../../utils/onEnterOrSpace';
+import localized from '../../utils/localized';
 import cheeseData from '../../json/cheeses.json';
 
 
 // Desktop shows every product; tablet and phone start with this many
 const INITIAL_COUNT = 6;
 const DESKTOP_QUERY = '(min-width: 1025px)';
+
+// Cheese photos are named "1-...", confiture photos "3-..."
+const CHEESE_PREFIX = '1-';
 
 const images = import.meta.glob('../../assets/all/*', { eager: true, as: 'url' });
 
@@ -50,32 +54,37 @@ const FilteredList = ({ prefix }) => {
       <div className={style.imageGrid}>
         {visibleImages.map((cheese, index) => {
           const src = resolveImageSrc(cheese.image);
-          const alt = lang === 'en' ? (cheese.title_en || cheese.title) : cheese.title;
+          const alt = localized(cheese, 'title', lang);
 
           const openProduct = () =>
             setSelectedCheese({
               ...cheese,
               image: src,
               title: alt,
-              description:
-                lang === 'en'
-                  ? cheese.description_en || cheese.description
-                  : cheese.description,
+              description: localized(cheese, 'description', lang),
             });
 
           return (
-            <img
+            <div
+              className={style.card}
               key={`${cheese.name || getFileName(cheese.image)}-${index}`}
-              src={src}
-              alt={alt}
-              className={style.galleryImage}
-              draggable="false"
-              role="button"
-              tabIndex={0}
-              onClick={openProduct}
-              onKeyDown={onEnterOrSpace(openProduct)}
-              onError={(e) => { e.currentTarget.style.display = 'none'; }}
-            />
+            >
+              <img
+                src={src}
+                alt={alt}
+                className={style.galleryImage}
+                draggable="false"
+                role="button"
+                tabIndex={0}
+                onClick={openProduct}
+                onKeyDown={onEnterOrSpace(openProduct)}
+                onError={(e) => { e.currentTarget.parentElement.style.display = 'none'; }}
+              />
+              {/* Cheeses only: the jars already show their name on the label */}
+              {prefix === CHEESE_PREFIX && (
+                <span className={style.cardTitle} aria-hidden="true">{alt}</span>
+              )}
+            </div>
           );
         })}
       </div>

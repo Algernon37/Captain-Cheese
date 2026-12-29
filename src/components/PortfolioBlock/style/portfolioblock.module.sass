@@ -15,7 +15,7 @@
 
 .mainTitle
   font-size: 56px
-  font-family: 'Manrope', sans-serif
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif
   font-weight: 700
   line-height: 1.2
   text-align: center
@@ -34,7 +34,7 @@
   text-wrap: balance // no single word left alone on the last row
   text-align: center
   font-size: 24px
-  font-family: 'Manrope', sans-serif
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif
 
 
 .subTitleHidden
@@ -42,7 +42,7 @@
 
 .titleBorder
   font-size: 56px
-  font-family: 'Manrope', sans-serif
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif
   font-weight: 500
   color: white
   margin: 10px 0
@@ -139,3 +139,8 @@ html[data-theme='dark'] .hideInDark
     white-space: nowrap
   .subTitle
     font-size: 18px
+
+// The smallest phones: the Georgian names need every pixel
+@media (max-width: 345px)
+  .tag
+    padding: 10px 4px

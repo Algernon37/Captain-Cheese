@@ -16,9 +16,28 @@
     gap: var(--gap)
     width: 100%
 
+.card
+    position: relative
+    width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns))
+    container-type: inline-size   // lets the name below scale with the card
+
+// Cheese name on the grass, above the cheese
+.cardTitle
+    position: absolute
+    top: 11%
+    left: 0
+    right: 0
+    transform: translateY(-50%)
+    text-align: center
+    font-size: clamp(14px, 6.6cqw, 24px)
+    font-weight: 600
+    line-height: 1
+    color: #f1e6c7
+    pointer-events: none
+
 .galleryImage
     display: block
-    width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns))
+    width: 100%
     aspect-ratio: 3 / 2      // every photo gets the same frame shape
     object-fit: cover        // photo fills the frame; edges trimmed if its shape differs
     border-radius: 16px
