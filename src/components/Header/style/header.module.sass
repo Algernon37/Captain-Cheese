@@ -1,7 +1,10 @@
 .menu
   height: 100px
   width: 100%
-  align-content: center
+  // links in one row with an even gap
+  display: flex
+  align-items: center
+  gap: 24px
 
 .headerBlock
   display: flex
@@ -11,14 +14,22 @@
 
   & a
     font-size: 18px
-    font-weight: 500
+    font-weight: 300
+    text-transform: uppercase
+    letter-spacing: .06em
     margin-right: 2%
     transition: color .3s ease, filter .3s ease
     cursor: pointer
 
     &:hover
-      color: #4824ff
-      filter: drop-shadow(0 0 50px #4824ff)
+      color: var(--accent)
+
+// Menu links: a bit smaller and never wrapping, so the Russian menu fits on one line
+.headerBlock .menu a
+  font-size: 16px
+  letter-spacing: .06em
+  margin-right: 0
+  white-space: nowrap
 
 .headerBlock.fixed
   position: fixed
@@ -27,56 +38,28 @@
   right: 0
   z-index: 1000
   padding: 0 50px
-  background-color: rgba(255,255,255,.9)
+  background-color: var(--header-bg)
   box-shadow: 0 4px 10px rgba(0,0,0,.1)
   backdrop-filter: saturate(140%) blur(8px)
 
-html[data-theme='dark'] .headerBlock.fixed
-  background-color: rgba(4,0,26,.85)
-
-/* Иконки */
-.icon
-  width: 50px
-  border-radius: 50%
-  background: black
-  cursor: pointer
-  transition: 0.3s ease-in-out
-  display: flex
-  justify-content: center
-  align-items: center
-  filter: invert(0)
-
-  &.telegram
-    padding: 8px 9px 8px 8px
-    content: url(/icons/telegramLogo.png)
-
-  &.instagram
-    padding: 6px
-    content: url(/icons/instagramLogo.png)
-
-  &:hover
-    background: #4824ff
-    filter: drop-shadow(0 0 35px #4824ff)
-
-html[data-theme='dark'] .icon
-  filter: invert(1)
-
-html[data-theme='dark'] .icon:hover
-  filter: invert(0) drop-shadow(0 0 35px #4824ff)
-
 /* Переключатели */
+// Change the sizes here; the circle's distance to the edges follows from them
 .switch
-  width: 100px
-  height: 55px
+  --width: 100px
+  --height: 55px
+  --circle: 51px
+  --edge: calc((var(--height) - var(--circle)) / 2)
+  width: var(--width)
+  height: var(--height)
+  padding: var(--edge)
   border-radius: 55px
-  background-color: #eeebff
+  background-color: var(--surface)
   overflow: hidden
   cursor: pointer
 
 .theme
-  margin: 2px
-  width: 51px
-  height: 51px
+  width: var(--circle)
+  height: var(--circle)
   border-radius: 55px
   background-color: white
   transform: translateX(0)
@@ -90,23 +73,8 @@ html[data-theme='dark'] .icon:hover
     padding: 10px
     background-color: black
     content: url(/icons/moonLogo.png)
-
-.language
-  margin: 2px
-  width: 51px
-  height: 51px
-  border-radius: 55px
-  background-color: white
-  transform: translateX(0)
-  transition: .5s ease-in-out
-
-  &.languagEn
-    padding: 1px
-    content: url(/icons/en.png)
-
-  &.languagRu
-    padding: 1px
-    content: url(/icons/ru.png)
+    // all the way to the right, same gap as on the left
+    transform: translateX(calc(var(--width) - var(--circle) - 2 * var(--edge)))
 
 .headerButtons
   display: flex
@@ -120,7 +88,7 @@ html[data-theme='dark'] .icon:hover
   top: 10vh
   width: 80vw
   max-width: 400px
-  background-color: rgba(255,255,255,.95)
+  background-color: var(--menu-bg)
   border-radius: 20px
   padding: 30px
   display: flex
@@ -152,14 +120,10 @@ html[data-theme='dark'] .icon:hover
   transition: .3s ease-in-out
   z-index: 1100
 
-  &:hover, &:active
-    filter: drop-shadow(0 0 35px #4824ff)
-
-  &.light
-    background-image: url('/icons/menuDark.png')
-
-  &.dark
-    background-image: url('/icons/menu.png')
+  // Icon shape as a mask, so it is drawn in the --accent colour
+  background-color: var(--accent)
+  -webkit-mask: url('/icons/menu.svg') center / contain no-repeat
+  mask: url('/icons/menu.svg') center / contain no-repeat
 
 /* Кнопки внутри бургер-меню (для узких экранов) */
 .menuActions
@@ -172,6 +136,11 @@ html[data-theme='dark'] .icon:hover
   align-items: center
   justify-content: center
   gap: 10px
+
+// The dark menu panel has the same brown as the switch and the language button,
+// so here they get a lighter one
+html[data-theme='dark'] .menuActionsRow
+  --surface: #4d372b
 
 /* Анимации */
 @keyframes slideIn
@@ -202,14 +171,9 @@ html[data-theme='dark'] .icon:hover
   .burgerIcon
     display: block
 
-  html[data-theme='dark'] .burgerMenu
-    background-color: rgba(4,0,26,.95)
-
   html[data-theme='dark'] .burgerMenu a
-    color: #fff
+    color: var(--main-text-color)
 
-  html[data-theme='dark'] .burgerMenu a:hover
-    filter: invert(0) drop-shadow(0 0 35px #4824ff)
 
 
 @media (min-width: 320px) and (max-width: 425px)
@@ -250,29 +214,10 @@ html[data-theme='dark'] .icon:hover
     column-gap: 8px
     row-gap: 6px
 
-    > *:first-child
-      transform: scale(.85)
-      transform-origin: left center
-
-  .icon
-    width: 36px
-    height: 36px
-
-    &.telegram
-      padding: 5px 6px 5px 5px
-
-    &.instagram
-      padding: 4px
-
   .switch
-    width: 78px
-    height: 44px
-    border-radius: 44px
-
-  .theme, .language
-    width: 38px
-    height: 38px
-    border-radius: 38px
+    --width: 78px
+    --height: 44px
+    --circle: 38px
 
 /* ====== 320–560 px ====== */
 @media (min-width: 320px) and (max-width: 560px)
@@ -296,26 +241,11 @@ html[data-theme='dark'] .icon:hover
     flex-wrap: nowrap
     min-width: 0
 
-    > *:first-child
-      transform: scale(.88)
-      transform-origin: left center
-
-  .icon
-    width: 40px
-    height: 40px
-    border-radius: 50%
-
-    &.telegram
-      padding: 6px 7px 6px 6px
-
-    &.instagram
-      padding: 5px
-
   .switch
     transform: scale(.82)
     transform-origin: right center
 
-  .theme, .language
+  .theme
     border-radius: 55px
 
   .burgerMenu
@@ -336,7 +266,8 @@ html[data-theme='dark'] .icon:hover
     padding: 0 12px
 
 @media (max-width: 600px)
-  .headerButtons
+  // the switch and the language menu are in the burger menu here
+  .headerButtons > :not(:first-child)
     display: none
 
   .menuActions
@@ -349,18 +280,12 @@ html[data-theme='dark'] .icon:hover
   .menuActionsRow
     margin-top: 8px
 
-  .menuActions Button,
-  .menuActions button
-    transform: none
-    width: 220px
-
-  .menuActions .icon
-    width: 44px
-    height: 44px
-
   .menuActions .switch
+    --width: 90px
+    --height: 55px
+    --circle: 51px
     transform: none
 
 @media (max-width: 560px)
   .switch
-    width: 90px
+    --width: 90px

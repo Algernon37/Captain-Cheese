@@ -30,7 +30,8 @@
 
 .modalContent
     position: relative
-    background: white
+    background: var(--surface)
+    color: var(--on-surface)
     padding: 40px
     border-radius: 16px
     width: 500px
@@ -38,9 +39,6 @@
     transform: translateY(-50px)
     transition: transform 0.5s ease-in-out
     z-index: 1001
-
-html[data-theme='dark'] .modalContent
-    color: black
 
 .modelCloseButton
     position: absolute
@@ -64,7 +62,7 @@ html[data-theme='dark'] .modalContent
         left: 50%
         width: 30px
         height: 2px
-        background-color: #333
+        background-color: var(--on-surface)
 
     &::before
         transform: translate(-50%, -50%) rotate(45deg)
@@ -73,11 +71,11 @@ html[data-theme='dark'] .modalContent
         transform: translate(-50%, -50%) rotate(-45deg)
 
     &:hover
-        background-color: #4824ff
+        background-color: var(--accent)
 
         &::before,
         &::after
-            background-color: white
+            background-color: var(--on-accent)
 
 .socialButton
     display: flex
@@ -85,31 +83,40 @@ html[data-theme='dark'] .modalContent
     align-items: center
     width: 220px
     height: 55px
-    background-color: black
+    background-color: #3a271e
     cursor: pointer
     transition: 0.3s
     border-radius: 55px
     font-size: 20px
-    color: white
+    color: #f1e6c7
     text-decoration: none
     margin-right: 0px
 
     &:hover
-        background: #4824ff
-        filter: drop-shadow(0px 0px 10px #4824ff)
-        color: #eeebff
+        background: black
+        color: #f1e6c7
+
+// Icon inside the button, filled with the button text colour
+.social
+    width: 24px
+    height: 24px
+    margin-right: 10px
+    flex-shrink: 0
+    background-color: currentColor
+    -webkit-mask-position: center
+    mask-position: center
+    -webkit-mask-size: contain
+    mask-size: contain
+    -webkit-mask-repeat: no-repeat
+    mask-repeat: no-repeat
 
 .social.telegram
-    width: 25px
-    height: 25px
-    margin-right: 10px
-    content: url(/icons/telegramLogo.png)
+    -webkit-mask-image: url(/icons/social/telegram.svg)
+    mask-image: url(/icons/social/telegram.svg)
 
 .social.instagram
-    width: 33px
-    height: 33px
-    margin-right: 8px
-    content: url(/icons/instagramLogo.png)
+    -webkit-mask-image: url(/icons/social/instagram.svg)
+    mask-image: url(/icons/social/instagram.svg)
 
 @media (min-width: 768px) and (max-width: 1024px)
 .modalContent
@@ -133,20 +140,17 @@ html[data-theme='dark'] .modalContent
     height: 50px
     font-size: 18px
 
-.social.telegram
-    width: 22px
-    height: 22px
-    margin-right: 8px
-
-.social.instagram
-    width: 30px
-    height: 30px
-    margin-right: 6px
-
 @media (max-width: 768px)
     .socialBlock
         align-items: center
         flex-direction: column
+
+    // Stacked buttons: icons start at the same spot, so Telegram and Instagram line up;
+    // the left padding keeps the icon + text looking centred in the button
+    .socialButton
+        justify-content: flex-start
+        padding-left: 40px
+        box-sizing: border-box
 
     .textModal
         font-size: 16px

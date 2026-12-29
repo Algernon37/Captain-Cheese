@@ -1,7 +1,12 @@
 .welcomeTitle
-  font-size: 25px
+  font-size: 20px
 
 .mainImageBox
+  // Fixed to the original photo's width (853px) so the layout doesn't depend on the image file's resolution
+  width: 853px
+  max-width: 100%
+  // the photo stands on the Assortment line below, with no gap
+  align-self: flex-end
   display: flex
   justify-content: center
   align-items: center
@@ -16,16 +21,36 @@
   & .firstBlock
     align-content: center
     width: 55%
-    
 
-@media (min-width: 1190px) and (max-width: 1310px)
+// Desktop: text and photo side by side. The photo keeps its size, the text gets the spare room
+@media (min-width: 1025px)
+  .welcomeBlock .firstBlock
+    width: 55%
+    flex-shrink: 0
+    // room for the fixed header above and the Assortment line below
+    padding: calc(max(8vh, 64px) + 12px) 0 28px
+
+  .firstBlock .welcomeTitle
+    margin: 0
+
+    & + .welcomeTitle
+      margin-top: 28px
+
+  .mainImageBox
+    flex: 1
+    min-width: 0
+
+  .secondImageLayer
+    width: 98%
+
+@media (min-width: 1190px) and (max-width: 1400px)
   .welcomeTitle
-    font-size: 20px
+    font-size: 18px
 
 /* Tablet: 768–1024 px */
 @media (min-width: 1024px) and (max-width: 1190px)
   .welcomeTitle
-    font-size: 20px
+    font-size: 18px
 
   .welcomeBlock
     height: auto
@@ -37,20 +62,19 @@
 @media (min-width: 768px) and (max-width: 1024px)
 
   .welcomeTitle
-    font-size: 20px
+    font-size: 18px
 
   .welcomeBlock
     height: auto
     margin-top: 36px
     padding: 0 16px
-    gap: 60px
+    gap: 10px
     align-items: center
     flex-direction: column
 
-  .firstBlock
+  .welcomeBlock .firstBlock
     padding: 0px
     width: 80%
-    order: 2
     display: flex
     flex-direction: column
     justify-content: center
@@ -62,7 +86,7 @@
 
 @media (min-width: 425px) and (max-width: 767px)
   .welcomeTitle
-    font-size: 18px
+    font-size: 16px
 
   .welcomeBlock
     height: auto
@@ -72,9 +96,8 @@
     flex-direction: column
 
     .firstBlock
-      padding: 60px 5px 0px 5px
+      padding: 0 5px 10px
       width: 100%
-      order: 2
       display: flex
       flex-direction: column
       justify-content: center
@@ -84,7 +107,7 @@
 
 @media (min-width: 320px ) and (max-width: 425px)
   .welcomeTitle
-    font-size: 16px
+    font-size: 15px
 
   .secondImageLayer
     width: 100%
@@ -97,9 +120,8 @@
     flex-direction: column
 
     .firstBlock
-      padding: 40px 5px 0px 5px
+      padding: 0 5px 10px
       width: 100%
-      order: 2
       display: flex
       flex-direction: column
       justify-content: center
@@ -113,3 +135,8 @@
 @media  (min-width: 500px ) and (max-width: 768px)
   .secondImageLayer
     width: 75%
+
+// Text comes first here, so the menu link leaves room for the fixed header above it
+@media (max-width: 1024px)
+  .welcomeBlock
+    scroll-margin-top: calc(max(8vh, 64px) + 24px)

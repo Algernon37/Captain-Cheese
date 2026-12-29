@@ -1,69 +1,73 @@
 .portfolioBlock
   height: auto
-  padding-top: 200px
+  // menu link stops with the title line right below the fixed header
+  scroll-margin-top: max(8vh, 64px)
 
+// Full-width line with the title inside; the About photo stands on it
 .firstBlock
   display: flex
   justify-content: center
   align-items: center
+  width: 100vw
+  margin-left: calc(50% - 50vw)
+  padding: 26px 5vw
+  background-color: var(--accent)
 
 .mainTitle
   font-size: 56px
-  font-family: 'Prata'
-  font-weight: 500
-  background: linear-gradient(to right, black, #4824ff)
-  background-clip: text
-  color: transparent
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif
+  font-weight: 700
+  line-height: 1.2
+  text-align: center
+  text-transform: uppercase
+  color: var(--on-accent)
   z-index: 1
 
 .blockSubTitle
-  display: flex
-  justify-content: center
+  display: grid
+  justify-items: center
   align-items: center
-  gap: 12px
-  margin: 24px 0
+  margin: 40px 0 24px
 
 .subTitle
+  grid-area: 1 / 1 // all lines sit in the same spot
+  text-wrap: balance // no single word left alone on the last row
   text-align: center
   font-size: 24px
-  font-family: 'Prata'
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif
 
-.arrayIcon
-  margin: 0 20px
-  padding: 0
-  width: 60px
-  filter: drop-shadow(20px 20px 15px #4824ff25)
+
+.subTitleHidden
+  visibility: hidden
 
 .titleBorder
   font-size: 56px
-  font-family: 'Prata'
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif
   font-weight: 500
   color: white
   margin: 10px 0
-  text-shadow: -1px -1px 0 #4824ff30, 1px -1px 0 #4824ff30, -1px 1px 0 #4824ff30, 1px 1px 0 #4824ff30
 
 .tag
   display: flex
   font-size: 20px
   font-weight: 500
-  background: #eeebff
-  color: #4824ff
+  background: var(--surface)
+  color: var(--on-surface)
   margin-right: 12px
   padding: 8px 22px
   border-radius: 24px
-  border: 1px solid #eeebff
+  border: 1px solid var(--surface)
   cursor: pointer
   transition: 0.5s ease-in-out
 
 .tag:hover
-  background: #4824ff
-  color: white
-  filter: drop-shadow(0px 0px 30px #4824ff30)
+  background: var(--accent)
+  color: var(--on-accent)
 
 .selected
-  background: #04001a
-  color: white
-  border: 1px solid #4824ff
+  background: var(--accent)
+  color: var(--on-accent)
+  border: 1px solid var(--accent)
 
 .subCategory
   display: flex
@@ -91,35 +95,16 @@
 html[data-theme='dark'] .hideInDark
   display: none
 
-html[data-theme='dark'] .mainTitle
-  background: linear-gradient(to right, #4824ff,#4824ff, #85ebff, #eeebff, #85aeff, #4824ff,#4824ff)
-  background-clip: text
-  -webkit-background-clip: text
-  color: transparent
-  background-size: 200%
-  animation: gradientAnimation 5s linear infinite
-
-@keyframes gradientAnimation
-  0%
-    background-position: 200% 50%
-  100%
-    background-position: 0% 50%
-
 @media (min-width: 768px) and (max-width: 1024px)
   .portfolioBlock
-    padding-top: 150px
     .firstBlock
-      gap: 20px
+      padding: 20px 5vw
     .mainTitle
       font-size: 40px
     .subTitle
       font-size: 20px
-    .arrayIcon
-      width: 45px
-      margin: 0 10px
     .titleBorder
       font-size: 44px
-      text-shadow: -1px -1px 0 #4824ff20, 1px -1px 0 #4824ff20, -1px 1px 0 #4824ff20, 1px 1px 0 #4824ff20
     .tag
       font-size: 18px
       padding: 6px 18px
@@ -134,21 +119,28 @@ html[data-theme='dark'] .mainTitle
 @media (max-width: 768px)
   .gradiantPartOne, .gradiantPartTwo, .titleBorder
     display: none
-  .blockSubTitle
-    flex-direction: column
-    gap: 10px
-  .arrayIcon
-    margin: 0 10px
 
 @media (max-width: 689px)
-  .portfolioBlock
-    padding-top: 100px
+  .firstBlock
+    padding: 16px 5vw
+  .blockSubTitle
+    margin-top: 28px
   .mainTitle
     font-size: 35px
-  .arrayIcon
-    width: 25px
+  // Filters share one row and fill its width; longer words get wider buttons
   .subCategory
-    flex-direction: column
-    gap: 10px
+    gap: 6px
+  .tag
+    flex: 1 1 auto
+    justify-content: center
+    margin-right: 0
+    padding: 10px 8px
+    font-size: clamp(14px, 4vw, 18px)
+    white-space: nowrap
   .subTitle
     font-size: 18px
+
+// The smallest phones: the Georgian names need every pixel
+@media (max-width: 345px)
+  .tag
+    padding: 10px 4px

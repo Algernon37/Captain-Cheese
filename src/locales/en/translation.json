@@ -7,8 +7,8 @@
     "faq": "FAQ",
     "contacts": "Contacts"
   },
-  "contactBtn": {
-    "btn": "Contact"
+  "orderBtn": {
+    "label": "Order via"
   },
   "modalContact": {
     "contactTitle": "Contacts",
@@ -21,27 +21,33 @@
   "welcome": {
     "title": "My name is Irina Pliner. I make cheese near Tbilisi, at an altitude of 1100 meters — in clean air, silence, and peace.",
     "line1": "All cheeses are handmade using classic French and Italian techniques, with mandatory pasteurization. My cheese doesn’t smell like a factory — every piece passes through my own clean, caring hands.",
-    "line2": "My cheese has character, depth, and soul. It’s not universal — it’s alive, honest, complex, and beautiful. The kind of cheese you want to return to because it holds something special and genuine."
+    "line2": "My cheese has character, depth, and soul. It’s not universal — it’s alive, honest, complex, and beautiful. The kind of cheese you want to return to because it holds something special and genuine.",
+    "line3": "The collection of artisan confitures is created to bring out the flavor of the cheeses. Selected Georgian fruit, filled with sun and warmth, is piquantly paired with carefully chosen spices from around the world. Every confiture has its own character and its own story."
   },
   "portfolio": {
     "title": "Assortment",
-    "subtitle": "All cheeses are made from farm cow's milk",
+    "subtitle": {
+      "all": "Made with love",
+      "cheese": "All cheeses are made from farm cow's milk",
+      "jam": "All confitures are made from selected Georgian fruit and spices from around the world"
+    },
     "comingSoon": "Coming soon!",
-    "candyTitle": "Designer candies for gourmets – made from cheese and chocolate.",
     "tags": {
       "all": "All Products",
       "cheese": "Cheeses",
-      "candy": "Collection of cheese candies",
-      "jam": "Jam"
+      "jam": "Confiture"
     }
   },
   "modal": {
     "pricePer100g": "Price",
-    "contact": "You can contact me on Telegram 👇",
-    "telegram": "Telegram"
+    "contact": "You can contact me on WhatsApp or Telegram 👇",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "close": "Close"
   },
   "gallery": {
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "reviews": {
     "title": "REVIEWS",
@@ -87,8 +93,13 @@
   "contact": {
     "title": "Contact Me",
     "text": "Have questions, suggestions, or want to order cheese?<br/>Write to me — I’m always happy to chat and meet new people!<br/>My Telegram and other contacts are waiting below."
+  },
+  "footer": {
+    "text": "With love and a passion for flavor — your CapCheese 🧀"
+  },
+  "giftBoxes": {
+    "title": "Gift boxes",
+    "text": "For special occasions, I offer beautifully presented gift boxes of artisan cheeses and confitures. You can trust my selection or put together your own box to suit your taste.",
+    "photoAlt": "Captain Cheese gift box: two cheeses and two confitures in a red box"
   }
 }
-
-
-  

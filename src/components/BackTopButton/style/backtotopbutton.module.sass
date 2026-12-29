@@ -5,6 +5,9 @@
     width: 80px
     cursor: pointer
     z-index: 999
+    background: none
+    border: none
+    padding: 0
     transition: all 0.4s ease
 
     &__hidden
@@ -17,8 +20,13 @@
         transform: translateY(0)
         pointer-events: auto
 
-        &:hover
-            filter: drop-shadow(0 0 35px #4824ff)
+// arrow-up.svg is used as a stencil, filled with the accent colour (brown in light, creme in dark)
+.arrow
+    width: 100%
+    aspect-ratio: 1
+    background-color: var(--accent)
+    -webkit-mask: url(/icons/arrow-up.svg) center / contain no-repeat
+    mask: url(/icons/arrow-up.svg) center / contain no-repeat
 
 @media (max-width: 768px)
     .backToTop

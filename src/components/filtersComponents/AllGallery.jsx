@@ -4,7 +4,7 @@ const AllGallery = () => {
     return (
         <div>
             <Carousel direction={'left'}/>
-            <Carousel direction={'right'}/>
+            <Carousel direction={'right'} duplicate/>
         </div>
     )
 }

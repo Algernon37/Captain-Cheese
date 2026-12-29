@@ -2,7 +2,21 @@ import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import style from "./style/carousel.module.sass";
 import ModalCheeseWindow from "../ModalCheeseWindow/ModalCheeseWindow";
+import onEnterOrSpace from "../../utils/onEnterOrSpace";
+import localized from "../../utils/localized";
 import cheeseData from "../../json/cheeses.json";
+
+// Carousel order: cheese, jam, cheese, jam...
+// Cheeses are "1-" photos, jams are "3-" photos. If one list is longer, extra items go at the end.
+const cheeses = cheeseData.filter((c) => (c.image || "").startsWith("1-"));
+const jams = cheeseData.filter((c) => (c.image || "").startsWith("3-"));
+const others = cheeseData.filter((c) => !cheeses.includes(c) && !jams.includes(c));
+const carouselItems = [];
+for (let i = 0; i < Math.max(cheeses.length, jams.length); i++) {
+  if (cheeses[i]) carouselItems.push(cheeses[i]);
+  if (jams[i]) carouselItems.push(jams[i]);
+}
+carouselItems.push(...others);
 
 const images = import.meta.glob(
   "../../assets/all/*.{png,jpg,jpeg,JPG,PNG,webp,avif}",
@@ -16,7 +30,9 @@ const IMAGE_MAP = Object.fromEntries(
   })
 );
 
-const Carousel = ({ direction }) => {
+// `duplicate`: this row repeats products already shown, so keyboard and
+// screen reader users skip it (mouse and touch work as usual)
+const Carousel = ({ direction, duplicate = false }) => {
   const carouselRef = useRef(null);
 
   const rafIdRef = useRef(0);
@@ -61,11 +77,8 @@ const Carousel = ({ direction }) => {
       setSelectedCheese({
         ...cheese,
         image: src,
-        title: lang === "en" ? cheese.title_en || cheese.title : cheese.title,
-        description:
-          lang === "en"
-            ? cheese.description_en || cheese.description
-            : cheese.description,
+        title: localized(cheese, "title", lang),
+        description: localized(cheese, "description", lang),
       });
     },
     [lang, resolveImageSrc]
@@ -105,7 +118,7 @@ const Carousel = ({ direction }) => {
 
     const preload = async () => {
       try {
-        const firstUrls = cheeseData.slice(0, 4).map((c) => resolveImageSrc(c.image));
+        const firstUrls = carouselItems.slice(0, 4).map((c) => resolveImageSrc(c.image));
         await Promise.all(
           firstUrls.map((src) => {
             if (!src) return Promise.resolve();
@@ -144,23 +157,49 @@ const Carousel = ({ direction }) => {
 
   const renderImages = useMemo(
     () =>
-      [...cheeseData, ...cheeseData].map((cheese, i) => {
+      [...carouselItems, ...carouselItems].map((cheese, i) => {
         const src = resolveImageSrc(cheese.image);
-        const isFirstRow = i < cheeseData.length;
+        const isFirstRow = i < carouselItems.length;
+        const openProduct = () => handleImageClick(cheese);
+        const accessProps =
+          isFirstRow && !duplicate
+            ? {
+                alt: localized(cheese, "title", lang),
+                role: "button",
+                tabIndex: 0,
+                onKeyDown: onEnterOrSpace(openProduct),
+                // hold the row still while a product is selected with the keyboard
+                onFocus: (e) => {
+                  const el = e.currentTarget;
+                  if (el.matches(":focus-visible") && !("quietFocus" in el.dataset)) setIsInteracting(true);
+                },
+                onBlur: () => {
+                  xRef.current = carouselRef.current?.scrollLeft ?? xRef.current;
+                  setIsInteracting(false);
+                },
+              }
+            : { alt: "", "aria-hidden": true };
         return (
-          <img
-            key={`${cheese.name}-${i}`}
-            src={src}
-            alt={lang === "en" ? cheese.title_en : cheese.title}
-            className={style.carouselImage}
-            onClick={() => handleImageClick(cheese)}
-            draggable="false"
-            decoding="async"
-            loading={isFirstRow ? "eager" : "lazy"} 
-          />
+          <div className={style.card} key={`${cheese.name}-${i}`}>
+            <img
+              src={src}
+              {...accessProps}
+              className={style.carouselImage}
+              onClick={openProduct}
+              draggable="false"
+              decoding="async"
+              loading={isFirstRow ? "eager" : "lazy"}
+            />
+            {/* Cheeses only: the jars already show their name on the label */}
+            {cheeses.includes(cheese) && (
+              <span className={style.cardTitle} aria-hidden="true">
+                {localized(cheese, "title", lang)}
+              </span>
+            )}
+          </div>
         );
       }),
-    [lang, handleImageClick, resolveImageSrc]
+    [lang, duplicate, handleImageClick, resolveImageSrc]
   );
 
   return (

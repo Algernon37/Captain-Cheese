@@ -10,7 +10,13 @@
   align-items: center
   transition: opacity 0.5s ease, visibility 0.5s ease
   z-index: 1000
-  padding: 24px           
+  padding: 24px
+  // if the popup is taller than the screen it scrolls, so the buttons are always reachable
+  overflow-y: auto
+  overscroll-behavior: contain
+
+  & > div
+    margin: auto 0
 
 .modalImage
   max-width: 40vw
@@ -23,25 +29,16 @@
   position: relative
   display: flex
   justify-content: center
-  background: white
+  background: var(--surface)
+  color: var(--on-surface)
   padding: 40px
   border-radius: 16px
   width: 40vw
   box-sizing: border-box
 
+  // product name: plain text colour, no gradient
   &__price
-    background: linear-gradient(to right, #4824ff,#4824ff,#85ebff,#eeebff,#85aeff,#4824ff,#4824ff)
-    background-clip: text
-    -webkit-background-clip: text
-    color: transparent
-    background-size: 200%
-    animation: gradientAnimation 3s linear infinite
-
-@keyframes gradientAnimation
-  0%
-    background-position: 200% 50%
-  100%
-    background-position: 0% 50%
+    color: var(--on-surface)
 
 .modelCloseButton
   position: absolute
@@ -52,7 +49,6 @@
   background: none
   border: none
   cursor: pointer
-  outline: none
   font-size: 0
   border-radius: 55px
   transition: transform .3s ease, background-color .25s ease
@@ -66,17 +62,20 @@
     left: 50%
     width: 26px
     height: 2px
-    background-color: #333
+    background-color: var(--on-surface)
     transform: translate(-50%, -50%) rotate(45deg)
 
   &::after
     transform: translate(-50%, -50%) rotate(-45deg)
 
+  &:focus-visible
+    outline: 2px solid var(--on-surface)
+
   &:hover
-    background-color: #4824ff
+    background-color: var(--accent)
     &::before,
     &::after
-      background-color: white
+      background-color: var(--on-accent)
 
 .socialButton
   display: flex
@@ -84,25 +83,34 @@
   align-items: center
   width: 220px
   height: 55px
-  background-color: black
+  background-color: #3a271e
   cursor: pointer
   transition: .3s
   border-radius: 55px
   font-size: 20px
-  color: white
+  color: #f1e6c7
   text-decoration: none
   margin-right: 0
 
   &:hover
-    background: #4824ff
-    filter: drop-shadow(0 0 35px #4824ff40)
-    color: #eeebff
+    background: black
+    color: #f1e6c7
 
-.social.telegram
-  width: 25px
-  height: 25px
+// Icon inside the button, filled with the button text colour
+.social
+  width: 24px
+  height: 24px
   margin-right: 10px
-  content: url(/icons/telegramLogo.png)
+  flex-shrink: 0
+  background-color: currentColor
+  -webkit-mask: var(--social-icon) center / contain no-repeat
+  mask: var(--social-icon) center / contain no-repeat
+
+.whatsapp
+  --social-icon: url(/icons/social/whatsapp.svg)
+
+.telegram
+  --social-icon: url(/icons/social/telegram.svg)
 
 @media (min-width: 768px) and (max-width: 1024px)
   .modalWindowImage
@@ -124,7 +132,7 @@
     width: 200px
     height: 50px
     font-size: 18px
-  .social.telegram
+  .social
     width: 22px
     height: 22px
     margin-right: 8px
@@ -169,3 +177,8 @@
     width: 100%
     height: 50px
     font-size: 18px
+
+// Laptops and other short screens: smaller photo, so the text and buttons fit
+@media (min-width: 769px) and (max-height: 950px)
+  .modalImage
+    max-height: 26vh

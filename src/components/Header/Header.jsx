@@ -1,22 +1,17 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import ModaleWindow from '../ModalWindow/ModalWindow';
 import Button from './Button/Button';
 import { useThemeContext } from '../../hooks/ThemeContext/ThemeContext';
-import { useLanguageContext } from '../../hooks/LanguageContext/LanguageContext';
+import LanguageMenu from './LanguageMenu/LanguageMenu';
 import style from './style/header.module.sass';
 
 const Header = () => {
   const { theme, toggleTheme } = useThemeContext();
   const [isFixed, setIsFixed] = useState(false);
-  const [showModal, setShowModal] = useState(false);
   const [isBurgerOpen, setIsBurgerOpen] = useState(false);
 
   const { t } = useTranslation();
-  const { language, toggleLanguage } = useLanguageContext();
 
-  const handleCloseModal = () => setShowModal(false);
-  const handleOpenModal = () => setShowModal(true);
   const toggleBurger = () => setIsBurgerOpen(prev => !prev);
 
   useEffect(() => {
@@ -61,24 +56,14 @@ const Header = () => {
               <a onClick={toggleBurger} href="#Contacts">{t('menu.contacts')}</a>
 
               <div className={style.menuActions}>
-                <Button onOpen={() => { toggleBurger(); handleOpenModal(); }} />
-                <div className={style.menuActionsRow}>
-                  <a href="https://t.me/capcheese" target="_blank" className={`${style.icon} ${style.telegram}`} />
-                  <a href="https://www.instagram.com/cap.cheeses/" target="_blank" className={`${style.icon} ${style.instagram}`} />
-                </div>
+                <Button inMenu />
                 <div className={style.menuActionsRow}>
                   <div className={style.switch} onClick={toggleTheme}>
                     <div
                       className={`${style.theme} ${theme === 'light' ? style.light : style.dark}`}
-                      style={{ transform: theme === 'dark' ? 'translateX(33px)' : 'translateX(0)' }}
                     />
                   </div>
-                  <div className={style.switch} onClick={toggleLanguage}>
-                    <div
-                      className={`${style.language} ${language === 'en' ? style.languagEn : style.languagRu}`}
-                      style={{ transform: language === 'en' ? 'translateX(33px)' : 'translateX(0)' }}
-                    />
-                  </div>
+                  <LanguageMenu openUp />
                 </div>
               </div>
             </div>
@@ -86,25 +71,16 @@ const Header = () => {
         )}
 
         <div className={style.headerButtons}>
-          <Button onOpen={handleOpenModal} />
-          <a href="https://t.me/capcheese" target="_blank" className={`${style.icon} ${style.telegram}`} />
-          <a href="https://www.instagram.com/cap.cheeses/" target="_blank" className={`${style.icon} ${style.instagram}`} />
+          <Button />
           <div className={style.switch} onClick={toggleTheme}>
             <div
               className={`${style.theme} ${theme === 'light' ? style.light : style.dark}`}
-              style={{ transform: theme === 'dark' ? 'translateX(33px)' : 'translateX(0)' }}
             />
           </div>
-          <div className={style.switch} onClick={toggleLanguage}>
-            <div
-              className={`${style.language} ${language === 'en' ? style.languagEn : style.languagRu}`}
-              style={{ transform: language === 'en' ? 'translateX(33px)' : 'translateX(0)' }}
-            />
-          </div>
+          <LanguageMenu />
         </div>
       </div>
       {isFixed && <div style={{ height: '8vh' }} />}
-      <ModaleWindow show={showModal} onClose={handleCloseModal} />
     </header>
   );
 };
