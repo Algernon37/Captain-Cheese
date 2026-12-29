@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import style from './style/giftboxes.module.sass';
 
-// Gift boxes section: text on the left, round logo stamp on the right.
+// Gift boxes section: text on the left, photo on the right (under the text on phones).
 const GiftBoxes = () => {
   const { t } = useTranslation();
 
@@ -12,8 +12,15 @@ const GiftBoxes = () => {
         <p className={style.giftText}>{t('giftBoxes.text')}</p>
       </div>
 
-      {/* The logo file is white; it is used as a stencil and filled with the theme accent colour */}
-      <div className={style.logo} role="img" aria-label="Captain Cheese" />
+      <img
+        src="/images/gift-box.webp"
+        alt={t('giftBoxes.photoAlt')}
+        width={1200}
+        height={1200}
+        loading="lazy"
+        draggable="false"
+        className={style.photo}
+      />
     </section>
   );
 };

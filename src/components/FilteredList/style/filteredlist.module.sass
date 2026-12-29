@@ -6,16 +6,19 @@
     margin-left: 5vw
     margin-right: 5vw
 
-// Equal columns: 4 on desktop, 3 on tablet, 2 on phone
+// Per row: 4 on desktop, 3 on tablet, 2 on phone. An incomplete last row is centred
 .imageGrid
-    display: grid
-    grid-template-columns: repeat(4, 1fr)
-    gap: 20px
+    --columns: 4
+    --gap: 20px
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    gap: var(--gap)
     width: 100%
 
 .galleryImage
     display: block
-    width: 100%
+    width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns))
     aspect-ratio: 3 / 2      // every photo gets the same frame shape
     object-fit: cover        // photo fills the frame; edges trimmed if its shape differs
     border-radius: 16px
@@ -23,12 +26,12 @@
 
 @media (max-width: 1024px)
     .imageGrid
-        grid-template-columns: repeat(3, 1fr)
+        --columns: 3
 
 @media (max-width: 600px)
     .imageGrid
-        grid-template-columns: repeat(2, 1fr)
-        gap: 12px
+        --columns: 2
+        --gap: 12px
 
 .showMoreButton
     height: 50px

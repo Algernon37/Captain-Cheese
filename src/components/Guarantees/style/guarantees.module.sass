@@ -105,12 +105,47 @@
     margin-bottom: 6px
 
 
+/* ====== Button on the left, stamp on the right ====== */
+.bottomRow
+  display: flex
+  flex-wrap: wrap
+  align-items: flex-start
+  gap: 12px
+  margin-top: 40px
+
+// Same look as "Show more" in Assortment
+.moreButton
+  display: flex
+  align-items: center
+  gap: 10px
+  height: 50px
+  padding: 5px 18px 5px 20px
+  border: none
+  border-radius: 12px
+  background-color: var(--accent)
+  color: var(--on-accent)
+  font-size: 22px
+  white-space: nowrap
+  cursor: pointer
+
+.moreIcon
+  width: 25px
+  height: 25px
+  flex-shrink: 0
+  background-color: currentColor
+  -webkit-mask: url(/icons/arrow-up.svg) center / contain no-repeat
+  mask: url(/icons/arrow-up.svg) center / contain no-repeat
+  transform: rotate(180deg)
+
+  &.open
+    transform: none
+
 /* ====== Round logo stamp ====== */
 // The white logo is used as a stencil, filled with the accent colour (brown in light, creme in dark).
-// Sits under the list, on the right, tilted like a stamp.
+// Sits under the list, on the right, tilted.
 .stamp
   width: 260px
-  margin: 40px 0 0 auto
+  margin-left: auto
   aspect-ratio: 1
   background-color: var(--accent)
   -webkit-mask: url(/images/cc-cheese-logo-transparent.svg) center / contain no-repeat
@@ -122,8 +157,19 @@
 @media (max-width: 1024px)
   .stamp
     width: 180px
+
+  .bottomRow
     margin-top: 30px
 
 @media (max-width: 425px)
   .stamp
-    width: 140px
+    width: 120px
+
+  .moreButton
+    height: 46px
+    padding: 5px 14px 5px 16px
+    font-size: 17px
+
+  .moreIcon
+    width: 20px
+    height: 20px

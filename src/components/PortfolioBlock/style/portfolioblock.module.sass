@@ -1,32 +1,44 @@
 .portfolioBlock
   height: auto
-  padding-top: 200px
+  // menu link stops with the title line right below the fixed header
+  scroll-margin-top: max(8vh, 64px)
 
+// Full-width line with the title inside; the About photo stands on it
 .firstBlock
   display: flex
   justify-content: center
   align-items: center
+  width: 100vw
+  margin-left: calc(50% - 50vw)
+  padding: 26px 5vw
+  background-color: var(--accent)
 
 .mainTitle
   font-size: 56px
   font-family: 'Manrope', sans-serif
   font-weight: 700
+  line-height: 1.2
+  text-align: center
   text-transform: uppercase
-  color: var(--main-text-color)
+  color: var(--on-accent)
   z-index: 1
 
 .blockSubTitle
-  display: flex
-  justify-content: center
+  display: grid
+  justify-items: center
   align-items: center
-  gap: 12px
-  margin: 24px 0
+  margin: 40px 0 24px
 
 .subTitle
+  grid-area: 1 / 1 // all lines sit in the same spot
+  text-wrap: balance // no single word left alone on the last row
   text-align: center
   font-size: 24px
   font-family: 'Manrope', sans-serif
 
+
+.subTitleHidden
+  visibility: hidden
 
 .titleBorder
   font-size: 56px
@@ -85,9 +97,8 @@ html[data-theme='dark'] .hideInDark
 
 @media (min-width: 768px) and (max-width: 1024px)
   .portfolioBlock
-    padding-top: 150px
     .firstBlock
-      gap: 20px
+      padding: 20px 5vw
     .mainTitle
       font-size: 40px
     .subTitle
@@ -108,17 +119,23 @@ html[data-theme='dark'] .hideInDark
 @media (max-width: 768px)
   .gradiantPartOne, .gradiantPartTwo, .titleBorder
     display: none
-  .blockSubTitle
-    flex-direction: column
-    gap: 10px
 
 @media (max-width: 689px)
-  .portfolioBlock
-    padding-top: 100px
+  .firstBlock
+    padding: 16px 5vw
+  .blockSubTitle
+    margin-top: 28px
   .mainTitle
     font-size: 35px
+  // Filters share one row and fill its width; longer words get wider buttons
   .subCategory
-    flex-direction: column
-    gap: 10px
+    gap: 6px
+  .tag
+    flex: 1 1 auto
+    justify-content: center
+    margin-right: 0
+    padding: 10px 8px
+    font-size: clamp(14px, 4vw, 18px)
+    white-space: nowrap
   .subTitle
     font-size: 18px

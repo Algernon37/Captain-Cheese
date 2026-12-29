@@ -5,6 +5,8 @@ import AllGallery from '../filtersComponents/AllGallery';
 import FirstFilter from '../filtersComponents/FirstFilter';
 import ThirdFilter from '../filtersComponents/ThirdFilter';
 
+const CATEGORIES = ['all', 'cheese', 'jam'];
+
 const PortfolioBlock = () => {
   const { t } = useTranslation();
 
@@ -39,28 +41,43 @@ const PortfolioBlock = () => {
       </div>
 
       <div className={style.blockSubTitle}>
-        <h3 className={style.subTitle}>{t('portfolio.subtitle')}</h3>
+        {/* All lines share one spot and only the chosen one is visible,
+            so the photos below don't jump when switching */}
+        {CATEGORIES.map((category) => (
+          <h3
+            key={category}
+            className={`${style.subTitle} ${category === selectedCategory ? '' : style.subTitleHidden}`}
+          >
+            {t(`portfolio.subtitle.${category}`)}
+          </h3>
+        ))}
       </div>
 
       <div className={style.subCategory}>
-        <p
+        <button
+          type="button"
+          aria-pressed={selectedCategory === 'all'}
           className={`${style.tag} ${selectedCategory === 'all' ? style.selected : ''}`}
           onClick={() => setSelectedCategory('all')}
         >
           {t('portfolio.tags.all')}
-        </p>
-        <p
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedCategory === 'cheese'}
           className={`${style.tag} ${selectedCategory === 'cheese' ? style.selected : ''}`}
           onClick={() => setSelectedCategory('cheese')}
         >
           {t('portfolio.tags.cheese')}
-        </p>
-        <p
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedCategory === 'jam'}
           className={`${style.tag} ${selectedCategory === 'jam' ? style.selected : ''}`}
           onClick={() => setSelectedCategory('jam')}
         >
           {t('portfolio.tags.jam')}
-        </p>
+        </button>
       </div>
 
       <div className={`mx-[-5vw] ${style.content}`}>

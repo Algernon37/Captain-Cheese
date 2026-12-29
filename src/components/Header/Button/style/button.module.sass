@@ -1,32 +1,85 @@
-.headerButton
-    position: relative
-    height: 55px
-    width: 165px
+// Thin outline with plain text; only the two round icons are buttons
+.orderButton
+    display: flex
+    align-items: center
+    flex-shrink: 0
+    gap: 8px
+    height: 55px // same as .switch in the header
+    padding: 0 4px 0 22px
+    border: 1px solid var(--accent)
     border-radius: 55px
-    background-color: var(--accent)
-    border: none
-    color: var(--on-accent)
+
+.label
+    margin-right: 4px
+    color: var(--accent)
     font-weight: 300
     font-size: 18px
     text-transform: uppercase
     letter-spacing: .06em
-    transition: 0.5s ease-in-out
-    overflow: hidden
-    margin-right: 2%
-    cursor: pointer
-    outline: none
+    white-space: nowrap
+    cursor: default
+    user-select: none
+
+.orderButton .orderIcon
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 45px
+    height: 45px
+    margin: 0
+    border-radius: 50%
+    background-color: var(--accent)
+    transition: transform .2s ease
 
     &::before
         content: ''
-        position: absolute
-        width: 30px
-        height: 300px
-        background-color: #ffffffbd
-        filter: blur(2px)
-        transition: 1.2s
-        transform: rotate(-20deg) translateX(-150px) translateY(-200px)
+        width: 27px
+        height: 27px
+        background-color: var(--on-accent)
+        -webkit-mask: var(--order-icon) center / contain no-repeat
+        mask: var(--order-icon) center / contain no-repeat
 
-    &:hover::before
-        transform: rotate(-20deg) translateX(200px)
+    &:hover
+        transform: scale(1.1)
 
-    
+    &:focus-visible
+        outline: 2px solid var(--accent)
+        outline-offset: 2px
+
+    &.whatsapp
+        --order-icon: url(/icons/social/whatsapp.svg)
+
+    &.telegram
+        --order-icon: url(/icons/social/telegram.svg)
+
+@media (max-width: 700px)
+    .orderButton
+        gap: 6px
+        height: 44px // the switches are 44px here too
+        padding: 0 3px 0 16px
+
+    .label
+        margin-right: 2px
+        font-size: 15px
+
+    .orderButton .orderIcon
+        width: 36px
+        height: 36px
+
+        &::before
+            width: 22px
+            height: 22px
+
+// Phones: no switches next to it, so a slightly bigger tap area
+@media (max-width: 560px)
+    .orderButton
+        height: 48px
+        padding-right: 4px
+
+    .orderButton .orderIcon
+        width: 38px
+        height: 38px
+
+        &::before
+            width: 24px
+            height: 24px

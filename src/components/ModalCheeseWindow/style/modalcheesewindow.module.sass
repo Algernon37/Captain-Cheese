@@ -10,7 +10,13 @@
   align-items: center
   transition: opacity 0.5s ease, visibility 0.5s ease
   z-index: 1000
-  padding: 24px           
+  padding: 24px
+  // if the popup is taller than the screen it scrolls, so the buttons are always reachable
+  overflow-y: auto
+  overscroll-behavior: contain
+
+  & > div
+    margin: auto 0
 
 .modalImage
   max-width: 40vw
@@ -43,7 +49,6 @@
   background: none
   border: none
   cursor: pointer
-  outline: none
   font-size: 0
   border-radius: 55px
   transition: transform .3s ease, background-color .25s ease
@@ -62,6 +67,9 @@
 
   &::after
     transform: translate(-50%, -50%) rotate(-45deg)
+
+  &:focus-visible
+    outline: 2px solid var(--on-surface)
 
   &:hover
     background-color: var(--accent)
@@ -89,14 +97,20 @@
     color: #f1e6c7
 
 // Icon inside the button, filled with the button text colour
-.social.telegram
+.social
   width: 24px
   height: 24px
   margin-right: 10px
   flex-shrink: 0
   background-color: currentColor
-  -webkit-mask: url(/icons/social/telegram.svg) center / contain no-repeat
-  mask: url(/icons/social/telegram.svg) center / contain no-repeat
+  -webkit-mask: var(--social-icon) center / contain no-repeat
+  mask: var(--social-icon) center / contain no-repeat
+
+.whatsapp
+  --social-icon: url(/icons/social/whatsapp.svg)
+
+.telegram
+  --social-icon: url(/icons/social/telegram.svg)
 
 @media (min-width: 768px) and (max-width: 1024px)
   .modalWindowImage
@@ -118,7 +132,7 @@
     width: 200px
     height: 50px
     font-size: 18px
-  .social.telegram
+  .social
     width: 22px
     height: 22px
     margin-right: 8px
@@ -163,3 +177,8 @@
     width: 100%
     height: 50px
     font-size: 18px
+
+// Laptops and other short screens: smaller photo, so the text and buttons fit
+@media (min-width: 769px) and (max-height: 950px)
+  .modalImage
+    max-height: 26vh

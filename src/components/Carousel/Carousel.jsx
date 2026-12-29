@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import style from "./style/carousel.module.sass";
 import ModalCheeseWindow from "../ModalCheeseWindow/ModalCheeseWindow";
+import onEnterOrSpace from "../../utils/onEnterOrSpace";
 import cheeseData from "../../json/cheeses.json";
 
 // Carousel order: cheese, jam, cheese, jam...
@@ -28,7 +29,9 @@ const IMAGE_MAP = Object.fromEntries(
   })
 );
 
-const Carousel = ({ direction }) => {
+// `duplicate`: this row repeats products already shown, so keyboard and
+// screen reader users skip it (mouse and touch work as usual)
+const Carousel = ({ direction, duplicate = false }) => {
   const carouselRef = useRef(null);
 
   const rafIdRef = useRef(0);
@@ -159,20 +162,38 @@ const Carousel = ({ direction }) => {
       [...carouselItems, ...carouselItems].map((cheese, i) => {
         const src = resolveImageSrc(cheese.image);
         const isFirstRow = i < carouselItems.length;
+        const openProduct = () => handleImageClick(cheese);
+        const accessProps =
+          isFirstRow && !duplicate
+            ? {
+                alt: lang === "en" ? cheese.title_en || cheese.title : cheese.title,
+                role: "button",
+                tabIndex: 0,
+                onKeyDown: onEnterOrSpace(openProduct),
+                // hold the row still while a product is selected with the keyboard
+                onFocus: (e) => {
+                  if (e.currentTarget.matches(":focus-visible")) setIsInteracting(true);
+                },
+                onBlur: () => {
+                  xRef.current = carouselRef.current?.scrollLeft ?? xRef.current;
+                  setIsInteracting(false);
+                },
+              }
+            : { alt: "", "aria-hidden": true };
         return (
           <img
             key={`${cheese.name}-${i}`}
             src={src}
-            alt={lang === "en" ? cheese.title_en : cheese.title}
+            {...accessProps}
             className={style.carouselImage}
-            onClick={() => handleImageClick(cheese)}
+            onClick={openProduct}
             draggable="false"
             decoding="async"
             loading={isFirstRow ? "eager" : "lazy"} 
           />
         );
       }),
-    [lang, handleImageClick, resolveImageSrc]
+    [lang, duplicate, handleImageClick, resolveImageSrc]
   );
 
   return (

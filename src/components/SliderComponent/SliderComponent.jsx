@@ -1,23 +1,28 @@
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState } from "react";
 import style from "./style/SliderComponent.module.sass";
 import { useTranslation } from "react-i18next";
 
+const HERO_VERSIONS = import.meta.env.HERO_VERSIONS; // made in vite.config.js
+
 const IMAGES = [
-  "/images/hero/slide1.webp",
-  "/images/hero/slide2.webp",
-  "/images/hero/slide3.webp",
-  "/images/hero/slide4.webp",
-  "/images/hero/slide5.webp",
-];
+  "slide1.webp",
+  "slide2.webp",
+  "slide3.webp",
+  "slide4.webp",
+  "slide5.webp",
+].map((file) => `/images/hero/${file}?v=${HERO_VERSIONS[file]}`);
 
 const INTERVAL_MS = 6500;
+const LOAD_AHEAD_MS = 3000; // the next photo starts loading this long before its turn
+const MAX_WAIT_MS = 12000; // on a very slow connection, move on after this
 
 export default function SliderComponent() {
   const { t } = useTranslation();
   const [index, setIndex] = useState(0);
-  const timerRef = useRef(null);
-  const abortRef = useRef(null);
-  const nextIndex = useMemo(() => (index + 1) % IMAGES.length, [index]);
+  // How many photos are on the page so far; each one is downloaded only once
+  const [loadedCount, setLoadedCount] = useState(1);
+  const slideRefs = useRef([]);
+  const nextIndex = (index + 1) % IMAGES.length;
 
   useEffect(() => {
     let done = false;
@@ -47,48 +52,36 @@ export default function SliderComponent() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
-    const tick = async () => {
-      const imgEl = new Image();
-      imgEl.decoding = "async";
-      if ("fetchPriority" in imgEl) imgEl.fetchPriority = "low";
-      imgEl.src = `${IMAGES[nextIndex]}?v=${Date.now()}`;
+    let cancelled = false;
 
-      const ac = new AbortController();
-      abortRef.current?.abort();
-      abortRef.current = ac;
+    const loadTimer = setTimeout(
+      () => setLoadedCount((count) => Math.max(count, nextIndex + 1)),
+      INTERVAL_MS - LOAD_AHEAD_MS
+    );
 
-      try {
-        const decodePromise = imgEl.decode ? imgEl.decode() : Promise.resolve();
-        const onloadPromise = new Promise((resolve) => (imgEl.onload = resolve));
-        const onerrorPromise = new Promise((_, reject) => (imgEl.onerror = reject));
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("image timeout")), 12000)
-        );
-
-        await Promise.race([decodePromise, onloadPromise, onerrorPromise, timeoutPromise]);
-      } catch {
-      } finally {
-        if (!ac.signal.aborted) setIndex(nextIndex);
-      }
-    };
-
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(tick, INTERVAL_MS);
+    const slideTimer = setTimeout(async () => {
+      const ready = slideRefs.current[nextIndex]?.decode?.().catch(() => {});
+      const maxWait = new Promise((resolve) => setTimeout(resolve, MAX_WAIT_MS));
+      await Promise.race([ready, maxWait]);
+      if (!cancelled) setIndex(nextIndex);
+    }, INTERVAL_MS);
 
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      abortRef.current?.abort();
+      cancelled = true;
+      clearTimeout(loadTimer);
+      clearTimeout(slideTimer);
     };
   }, [index, nextIndex]);
 
   return (
     <section className={style.hero} aria-label="Featured photos">
-      {IMAGES.map((src, i) => {
+      {IMAGES.slice(0, loadedCount).map((src, i) => {
         const isActive = i === index;
         const isNext = i === nextIndex;
         return (
           <img
             key={src}
+            ref={(el) => { slideRefs.current[i] = el; }}
             src={src}
             alt=""
             aria-hidden={!isActive && !isNext}
@@ -100,7 +93,6 @@ export default function SliderComponent() {
               isNext ? style.isFadingIn : "",
             ].join(" ")}
             decoding="async"
-            loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
             draggable="false"
           />

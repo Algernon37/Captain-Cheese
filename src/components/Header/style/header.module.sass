@@ -42,34 +42,6 @@
   box-shadow: 0 4px 10px rgba(0,0,0,.1)
   backdrop-filter: saturate(140%) blur(8px)
 
-/* Иконки */
-.icon
-  // No circle: the SVG is a stencil filled with the accent colour (brown in light, creme in dark).
-  // The box is the clickable area; the icon fills 70% of it.
-  width: 50px
-  height: 50px
-  flex-shrink: 0
-  background-color: var(--accent)
-  -webkit-mask-position: center
-  mask-position: center
-  -webkit-mask-size: 70%
-  mask-size: 70%
-  -webkit-mask-repeat: no-repeat
-  mask-repeat: no-repeat
-  cursor: pointer
-  transition: opacity .3s ease-in-out
-
-  &:hover
-    opacity: .7
-
-  &.telegram
-    -webkit-mask-image: url(/icons/social/telegram.svg)
-    mask-image: url(/icons/social/telegram.svg)
-
-  &.instagram
-    -webkit-mask-image: url(/icons/social/instagram.svg)
-    mask-image: url(/icons/social/instagram.svg)
-
 /* Переключатели */
 .switch
   width: 100px
@@ -190,12 +162,6 @@
   to
     opacity: 1
 
-// Wide screens: at the top of the page the header is page-width and cramped,
-// so hide the Telegram/Instagram icons; they come back once the header is fixed (full width) after scrolling
-@media (min-width: 1483px)
-  .headerBlock:not(.fixed) .headerButtons .icon
-    display: none
-
 /* ========= АДАПТИВ ДО 1460 ========= */
 @media (max-width: 1482px)
   .headerBlock
@@ -253,20 +219,6 @@
     column-gap: 8px
     row-gap: 6px
 
-    > *:first-child
-      transform: scale(.85)
-      transform-origin: left center
-
-  .icon
-    width: 36px
-    height: 36px
-
-    &.telegram
-      padding: 5px 6px 5px 5px
-
-    &.instagram
-      padding: 4px
-
   .switch
     width: 78px
     height: 44px
@@ -299,21 +251,6 @@
     flex-wrap: nowrap
     min-width: 0
 
-    > *:first-child
-      transform: scale(.88)
-      transform-origin: left center
-
-  .icon
-    width: 40px
-    height: 40px
-    border-radius: 50%
-
-    &.telegram
-      padding: 6px 7px 6px 6px
-
-    &.instagram
-      padding: 5px
-
   .switch
     transform: scale(.82)
     transform-origin: right center
@@ -339,7 +276,7 @@
     padding: 0 12px
 
 @media (max-width: 600px)
-  .headerButtons
+  .headerButtons .switch
     display: none
 
   .menuActions
@@ -351,15 +288,6 @@
 
   .menuActionsRow
     margin-top: 8px
-
-  .menuActions Button,
-  .menuActions button
-    transform: none
-    width: 220px
-
-  .menuActions .icon
-    width: 44px
-    height: 44px
 
   .menuActions .switch
     transform: none

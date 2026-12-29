@@ -20,14 +20,17 @@
   line-height: 1.6
   color: var(--main-text-color)
 
-// Logo colour: var(--accent) = dark brown in light mode, creme in dark mode
-.logo
+.photo
   flex-shrink: 0
-  width: 340px
-  aspect-ratio: 1
-  background-color: var(--accent)
-  -webkit-mask: url(/images/cc-logo-transparent.svg) center / contain no-repeat
-  mask: url(/images/cc-logo-transparent.svg) center / contain no-repeat
+  width: 480px
+  height: auto
+  border-radius: 20px
+  // Hover zoom, same as the FAQ and Contact photos
+  transition: transform 0.5s ease
+
+@media (hover: hover)
+  .photo:hover
+    transform: scale(1.02)
 
 /* ====== Планшеты ====== */
 @media (min-width: 768px) and (max-width: 1024px)
@@ -42,10 +45,11 @@
   .giftText
     font-size: 20px
 
-  .logo
-    width: 240px
+  .photo
+    width: 340px
+    border-radius: 18px
 
-/* ====== Мобильные: logo under the text ====== */
+/* ====== Мобильные: photo under the text ====== */
 @media (max-width: 768px)
   .giftBlock
     flex-direction: column
@@ -60,12 +64,12 @@
   .giftText
     font-size: 18px
 
-  .logo
-    width: 220px
+  .photo
+    width: 100%
+    max-width: 520px
+    border-radius: 16px
 
 @media (max-width: 425px)
   .giftText
     font-size: 16px
 
-  .logo
-    width: 180px

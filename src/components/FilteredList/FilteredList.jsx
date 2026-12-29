@@ -2,16 +2,13 @@ import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import style from './style/filteredlist.module.sass';
 import ModalCheeseWindow from '../ModalCheeseWindow/ModalCheeseWindow';
+import onEnterOrSpace from '../../utils/onEnterOrSpace';
 import cheeseData from '../../json/cheeses.json';
 
 
-// Photos per row — must match the grid columns in filteredlist.module.sass
-const getImagesPerRow = () => {
-  if (typeof window === 'undefined') return 4;
-  if (window.matchMedia('(max-width: 600px)').matches) return 2;
-  if (window.matchMedia('(max-width: 1024px)').matches) return 3;
-  return 4;
-};
+// Desktop shows every product; tablet and phone start with this many
+const INITIAL_COUNT = 6;
+const DESKTOP_QUERY = '(min-width: 1025px)';
 
 const images = import.meta.glob('../../assets/all/*', { eager: true, as: 'url' });
 
@@ -32,23 +29,21 @@ const FilteredList = ({ prefix }) => {
     [prefix]
   );
 
-  const [visibleRows, setVisibleRows] = useState(1);
+  const [showAll, setShowAll] = useState(false);
   const [selectedCheese, setSelectedCheese] = useState(null);
-  const [imagePerRow, setImagePerRow] = useState(getImagesPerRow);
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches);
 
   useEffect(() => {
-    const onResize = () => setImagePerRow(getImagesPerRow());
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => setIsDesktop(desktop.matches);
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
   }, []);
 
   const closeModal = () => setSelectedCheese(null);
-  const showMoreImages = () => setVisibleRows((prev) => prev + 2);
 
-  const visibleImages = useMemo(
-    () => filteredCheeses.slice(0, visibleRows * imagePerRow),
-    [filteredCheeses, visibleRows, imagePerRow]
-  );
+  const visibleImages =
+    isDesktop || showAll ? filteredCheeses : filteredCheeses.slice(0, INITIAL_COUNT);
 
   return (
     <div className={`${style.imageGallery} pt-0 pr-0 pb-[30px] pl-0`}>
@@ -57,6 +52,17 @@ const FilteredList = ({ prefix }) => {
           const src = resolveImageSrc(cheese.image);
           const alt = lang === 'en' ? (cheese.title_en || cheese.title) : cheese.title;
 
+          const openProduct = () =>
+            setSelectedCheese({
+              ...cheese,
+              image: src,
+              title: alt,
+              description:
+                lang === 'en'
+                  ? cheese.description_en || cheese.description
+                  : cheese.description,
+            });
+
           return (
             <img
               key={`${cheese.name || getFileName(cheese.image)}-${index}`}
@@ -64,25 +70,18 @@ const FilteredList = ({ prefix }) => {
               alt={alt}
               className={style.galleryImage}
               draggable="false"
-              onClick={() =>
-                setSelectedCheese({
-                  ...cheese,
-                  image: src,                         
-                  title: alt,
-                  description:
-                    lang === 'en'
-                      ? cheese.description_en || cheese.description
-                      : cheese.description,
-                })
-              }
+              role="button"
+              tabIndex={0}
+              onClick={openProduct}
+              onKeyDown={onEnterOrSpace(openProduct)}
               onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
           );
         })}
       </div>
 
-      {visibleRows * imagePerRow < filteredCheeses.length && (
-        <button className={style.showMoreButton} onClick={showMoreImages}>
+      {visibleImages.length < filteredCheeses.length && (
+        <button className={style.showMoreButton} onClick={() => setShowAll(true)}>
           {t('gallery.showMore')}
           <span className={style.moreIcon} />
         </button>
