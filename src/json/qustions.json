@@ -40,9 +40,9 @@
     "question_ru": "Можно ли заказать доставку в Батуми?",
     "question_en": "Is delivery to Batumi available?",
     "question_ka": "შესაძლებელია თუ არა ყველის ბათუმში მიწოდება?",
-    "answer_ru": "Да, я отправляю сыр в Батуми транспортной компанией Metro. Сыр упакован в термопакет и сохраняет нужную температуру в пути. Забрать заказ можно на вокзале Батуми, в офисе транспортной компании. Стоимость доставки — 15 лари.",
-    "answer_en": "Yes, I ship cheese to Batumi via the Metro transport company. The cheese is packed in a thermal bag to keep the right temperature. You can pick it up at the Batumi station, in the company office. Delivery cost — 15 GEL.",
-    "answer_ka": "დიახ. სატრანსპორტო კომპანია Metro-ს მეშვეობით ხორციელდება პროდუქტის მიწოდება ბათუმში. ყველი მოთავსებულია თერმოპაკეტში, სადაც მთელი გზის მანძილზე ინარჩუნებს საჭირო ტემპერატურას. დაკვეთის მიღება ხდება ბათუმის სადგურში, კომპანიის ოფისში. ტრანსპორტირების ღირებულება — 15 ლარი."
+    "answer_ru": "Да, я отправляю сыр в Батуми транспортной компанией Metro. Сыр упакован в термопакет и сохраняет нужную температуру в пути. Забрать заказ можно на вокзале Батуми, в офисе транспортной компании. Стоимость доставки добавится к вашему заказу.",
+    "answer_en": "Yes, I ship cheese to Batumi via the Metro transport company. The cheese is packed in a thermal bag to keep the right temperature. You can pick it up at the Batumi station, in the company office. The delivery cost will be added to your order.",
+    "answer_ka": "დიახ. სატრანსპორტო კომპანია Metro-ს მეშვეობით ხორციელდება პროდუქტის მიწოდება ბათუმში. ყველი მოთავსებულია თერმოპაკეტში, სადაც მთელი გზის მანძილზე ინარჩუნებს საჭირო ტემპერატურას. დაკვეთის მიღება ხდება ბათუმის სადგურში, კომპანიის ოფისში. ტრანსპორტირების თანხა დაემატება თქვენი დაკვეთის ღირებულებას."
   },
   {
     "id": 6,
